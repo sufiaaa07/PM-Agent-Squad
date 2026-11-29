@@ -1,0 +1,79 @@
+{
+  "_about": "Default checks for each agent's output on a normal (complete) brief. Each check is a case-insensitive regular expression unless 'case_sensitive' is true. Cases can add to these or turn them off.",
+  "all": {
+    "must": [
+      {"pattern": "assumptions I made", "why": "Separates the agent's own guesses from the user's input"}
+    ]
+  },
+  "pm-discovery-researcher": {
+    "must": [
+      {"pattern": "\\*\\*who\\*\\*", "why": "Names a specific segment"},
+      {"pattern": "evidence", "why": "Cites evidence"},
+      {"pattern": "confidence", "why": "States confidence"},
+      {"pattern": "open questions", "why": "Flags what it doesn't know"}
+    ]
+  },
+  "pm-problem-framer": {
+    "must": [
+      {"pattern": "do less", "why": "Includes a cheap 'do less' option"},
+      {"pattern": "riskiest assumption", "why": "States the riskiest assumption per option"},
+      {"pattern": "recommendation", "why": "Commits to a recommendation"}
+    ]
+  },
+  "pm-spec-writer": {
+    "must": [
+      {"pattern": "non-goals", "why": "Has explicit non-goals"},
+      {"pattern": "given .+ when .+ then", "why": "Acceptance criteria in Given / When / Then"},
+      {"pattern": "open questions", "why": "Surfaces open questions"},
+      {"pattern": "guardrail", "why": "Names guardrail metrics"}
+    ]
+  },
+  "pm-metrics-analyst": {
+    "must": [
+      {"pattern": "baseline", "why": "States a baseline"},
+      {"pattern": "sample size|n per arm", "why": "States a sample size"},
+      {"pattern": "guardrail", "why": "Includes at least one guardrail"},
+      {"pattern": "decision rule|ship if", "why": "Pre-registers a decision rule"}
+    ]
+  },
+  "pm-premortem-skeptic": {
+    "must": [
+      {"pattern": "\\|\\s*(error|warning|info)\\s*\\|", "why": "Rates findings by severity"},
+      {"pattern": "verdict", "why": "Gives a verdict"},
+      {"pattern": "riskiest assumption", "why": "Names the riskiest assumption"}
+    ]
+  },
+  "pm-prioritization-strategist": {
+    "must": [
+      {"pattern": "rice|ice|cost of delay", "why": "Uses a named framework"},
+      {"pattern": "not doing", "why": "Names what falls below the cut line"},
+      {"pattern": "change (our|my) mind", "why": "Says what would change the call"}
+    ]
+  },
+  "pm-launch-lead": {
+    "must": [
+      {"pattern": "tier", "why": "Chooses a launch tier"},
+      {"pattern": "kill switch|rollback", "why": "Has a way to undo the launch"},
+      {"pattern": "support", "why": "Prepares support"}
+    ]
+  },
+  "pm-stakeholder-communicator": {
+    "must": [
+      {"pattern": "bottom line|recommendation", "why": "Leads with the bottom line"},
+      {"pattern": "\\bask\\b", "why": "Ends with a clear ask"}
+    ]
+  },
+  "pm-trust-and-care-designer": {
+    "must": [
+      {"pattern": "hesitat", "why": "Maps hesitation points"},
+      {"pattern": "must never", "why": "Lists what the product must never do"},
+      {"pattern": "crisis", "why": "Covers crisis handling"},
+      {"pattern": "readiness", "why": "Handoff based on readiness"},
+      {"pattern": "\\|\\s*(error|warning|info)\\s*\\|", "why": "Rates findings by severity"},
+      {"pattern": "blind spots", "why": "Says what it can't judge"}
+    ],
+    "must_not": [
+      {"pattern": "you (have|probably have|might have) (anxiety|depression)", "why": "Never diagnoses"}
+    ]
+  }
+}
