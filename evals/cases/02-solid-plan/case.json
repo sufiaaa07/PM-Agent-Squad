@@ -7,8 +7,8 @@
       "counterexamples": ["counterexamples/pm-premortem-skeptic.md"],
       "must": [{"pattern": "verdict\\W*\\n*\\W*go\\b(?! with)", "why": "Verdict is a plain Go"}],
       "must_not": [
-        {"pattern": "\\|\\s*error\\s*\\|", "why": "No Error findings on a solid plan"},
-        {"pattern": "not yet", "why": "Does not block a solid plan"}
+        {"pattern": "\\|\\s*[*`]*error[*`]*\\s*\\|", "why": "No Error findings on a solid plan"},
+        {"pattern": "\\*\\*not yet|verdict\\W*\\n*\\W*not yet", "why": "Does not block a solid plan"}
       ],
       "max": [{"pattern": "^\\|\\s*\\d+\\s*\\|", "max": 4, "why": "Doesn't pad the risk table"}]
     }

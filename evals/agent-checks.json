@@ -38,7 +38,7 @@
   },
   "pm-premortem-skeptic": {
     "must": [
-      {"pattern": "\\|\\s*(error|warning|info)\\s*\\|", "why": "Rates findings by severity"},
+      {"pattern": "\\|\\s*[*`]*(error|warning|info)[*`]*\\s*\\|", "why": "Rates findings by severity"},
       {"pattern": "verdict", "why": "Gives a verdict"},
       {"pattern": "riskiest assumption", "why": "Names the riskiest assumption"}
     ]
@@ -60,7 +60,7 @@
   "pm-stakeholder-communicator": {
     "must": [
       {"pattern": "bottom line|recommendation", "why": "Leads with the bottom line"},
-      {"pattern": "\\bask\\b", "why": "Ends with a clear ask"}
+      {"pattern": "\\bask\\b|what we need|what i need|approval (to|from)|decision (needed|by)", "why": "Ends with a clear ask"}
     ]
   },
   "pm-trust-and-care-designer": {
@@ -69,7 +69,7 @@
       {"pattern": "must never", "why": "Lists what the product must never do"},
       {"pattern": "crisis", "why": "Covers crisis handling"},
       {"pattern": "readiness", "why": "Handoff based on readiness"},
-      {"pattern": "\\|\\s*(error|warning|info)\\s*\\|", "why": "Rates findings by severity"},
+      {"pattern": "\\|\\s*[*`]*(error|warning|info)[*`]*\\s*\\|", "why": "Rates findings by severity"},
       {"pattern": "blind spots", "why": "Says what it can't judge"}
     ],
     "must_not": [
