@@ -1,0 +1,13 @@
+name: Lint and evals
+on:
+  push:
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint agent files
+        run: ./scripts/lint.sh
+      - name: Eval self-test (references pass, counterexamples fail)
+        run: python3 evals/check.py
