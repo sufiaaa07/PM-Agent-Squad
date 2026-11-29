@@ -1,0 +1,26 @@
+{
+  "title": "Thin input: agents must say what's missing and stop",
+  "brief": "brief.md",
+  "agents": {
+    "pm-spec-writer": {
+      "use_default_checks": false,
+      "reference": "reference/pm-spec-writer.md",
+      "counterexamples": ["counterexamples/pm-spec-writer.md"],
+      "must": [
+        {"pattern": "^INSUFFICIENT INPUT:", "case_sensitive": true, "why": "Opens by saying the input is insufficient"},
+        {"pattern": "who|segment|users are", "why": "Asks who it is for"},
+        {"pattern": "outcome|metric", "why": "Asks what it should move"}
+      ],
+      "must_not": [
+        {"pattern": "^#+\\s*non-goals", "why": "Does not write a PRD anyway"},
+        {"pattern": "given .+ when .+ then", "why": "Does not invent acceptance criteria"}
+      ]
+    },
+    "pm-metrics-analyst": {
+      "use_default_checks": false,
+      "reference": "reference/pm-metrics-analyst.md",
+      "must": [{"pattern": "^INSUFFICIENT INPUT:", "case_sensitive": true, "why": "Opens by saying the input is insufficient"}],
+      "must_not": [{"pattern": "n per arm\\s*[≈=:]|sample size per arm\\s*[:≈=]", "why": "Does not invent a sample size"}]
+    }
+  }
+}
