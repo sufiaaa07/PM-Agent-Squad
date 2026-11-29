@@ -62,6 +62,8 @@ The agents are tested against [fixed test cases](evals). Each case is a brief wi
 python3 evals/check.py --outputs runs/2026-11-29
 ```
 
+For what it looks like in a normal chat, see the [hands-on test](docs/hands-on-test.md): the Spec Writer refusing a vague dashboard ask, then turning a real therapy-booking problem into a PRD.
+
 ## ⚡ Quick start
 
 ### Claude Code
