@@ -20,6 +20,10 @@ Each case folder has:
 - a **reference** answer that must pass (some point to the worked examples)
 - **counterexamples**: deliberately bad answers that must fail, which proves the checks can catch problems
 
+## Latest results
+
+[29 November 2026](runs/2026-11-29): 16 live runs. **10 of 16** passed first time, **15 of 16** after fixing five checks that were too literal, and the one real miss (the Skeptic padding a solid plan) was fixed and then passed **5 of 5** re-runs. The write-up shows what failed and why.
+
 ## Running it
 
 **Self-test (runs in CI):** confirms every reference passes and every counterexample is caught.

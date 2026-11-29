@@ -56,7 +56,7 @@ The [first example](examples/habit-app-onboarding) runs the full squad on a fict
 
 ## ✅ How we know it works
 
-The agents are tested against [fixed test cases](evals). Each case is a brief with a known good answer, and lists what each agent's answer must and must never contain. They include a solid plan where the right answer is "nothing serious to fix", and a one-line brief where agents must say what's missing instead of making things up. CI checks that every reference answer passes and every deliberately bad answer is caught. You can run the same checks on your own agent outputs:
+The agents are tested against [fixed test cases](evals). Each case is a brief with a known good answer, and lists what each agent's answer must and must never contain. They include a solid plan where the right answer is "nothing serious to fix", and a one-line brief where agents must say what's missing instead of making things up. CI checks that every reference answer passes and every deliberately bad answer is caught. **Latest live run ([29 Nov 2026](evals/runs/2026-11-29)):** 10 of 16 passed first time, 15 of 16 after fixing over-strict checks, and the one real miss was fixed and passed 5 of 5 re-runs. You can run the same checks on your own agent outputs:
 
 ```bash
 python3 evals/check.py --outputs runs/2026-11-29
