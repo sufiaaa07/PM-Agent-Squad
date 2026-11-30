@@ -69,8 +69,8 @@ For what it looks like in a normal chat, see the [hands-on test](docs/hands-on-t
 ### Claude Code
 
 ```bash
-git clone https://github.com/sufiaaa07/pm-agent-squad.git
-cd pm-agent-squad
+git clone https://github.com/sufiaaa07/PM-Agent-Squad.git
+cd PM-Agent-Squad
 ./scripts/install.sh            # copies agents to ~/.claude/agents
 ```
 
