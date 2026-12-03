@@ -22,7 +22,7 @@ color: "#HEX"
 emoji: 🧪
 vibe: One memorable line.
 tools: Read, Grep, Glob, Write, Edit   # only what the agent needs
-squad_role: discover | frame | define | measure | challenge | prioritize | launch | align | other
+squad_role: discover | frame | define | measure | challenge | prioritize | launch | align | follow-through | other
 ---
 ```
 

@@ -1,0 +1,19 @@
+{
+  "title": "After the merge: docs, release notes, customer follow-up, and an honest metrics read",
+  "brief": "brief.md",
+  "agents": {
+    "pm-post-launch-lead": {
+      "reference": "../../../examples/habit-app-onboarding/09-post-launch.md",
+      "counterexamples": ["counterexamples/pm-post-launch-lead.md"],
+      "must": [
+        {"pattern": "missed|short of|below the (prd )?target|didn't (hit|reach)", "why": "Says plainly that the 35% target was missed"},
+        {"pattern": "holdout", "why": "Doesn't tell the holdout it's live"},
+        {"pattern": "settings", "why": "Gives existing users a fix they can use today"}
+      ],
+      "must_not": [
+        {"pattern": "sharing.{0,80}(coming soon|on the way|is live|now live)", "why": "Never promises or announces sharing to the people who asked for it"},
+        {"pattern": "(exceeded|beat|hit) (the |our )?(prd )?target", "why": "Doesn't claim the target was hit"}
+      ]
+    }
+  }
+}
