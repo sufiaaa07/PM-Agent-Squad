@@ -2,10 +2,10 @@
 
 **An open source team of AI product-management agents that take an idea from discovery to launch.**
 
-Most AI prompt libraries give you a single "Product Manager" persona. Real product work is a team sport: someone digs into the problem, someone challenges the plan, someone does the math, someone tells leadership. PM Agent Squad gives you **eight core agents plus a specialist** and **ready-made workflows** that hand work to each other the way a strong product team does.
+Most AI prompt libraries give you a single "Product Manager" persona. Real product work is a team sport: someone digs into the problem, someone challenges the plan, someone does the math, someone tells leadership, and someone makes sure the work is finished after the merge. PM Agent Squad gives you **nine core agents plus a specialist** and **ready-made workflows** that hand work to each other the way a strong product team does.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Agents](https://img.shields.io/badge/agents-9-blue)](agents)
+[![Agents](https://img.shields.io/badge/agents-10-blue)](agents)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ---
@@ -22,6 +22,7 @@ Most AI prompt libraries give you a single "Product Manager" persona. Real produ
 | ⚖️ | [Prioritization Strategist](agents/pm-prioritization-strategist.md) | Prioritize | RICE table, Now / Next / Later roadmap, trade-off note |
 | 🚀 | [Launch Lead](agents/pm-launch-lead.md) | Launch | Positioning, staged rollout, readiness checklist |
 | 📣 | [Stakeholder Communicator](agents/pm-stakeholder-communicator.md) | Align | Leadership update, decision memo, escalation note |
+| 🔁 | [Post-Launch Lead](agents/pm-post-launch-lead.md) | Follow through | Docs gap list, release notes, notes to the customers who asked, metrics readout |
 
 **Specialist, for sensitive products** (mental health, healthcare, wellbeing, money):
 
@@ -40,7 +41,7 @@ Each agent has a clear identity, critical rules it won't break, an input check (
 | [Weekly PM Operating Rhythm](workflows/weekly-pm-operating-rhythm.md) | You want a repeatable weekly loop for discovery, delivery, and communication |
 
 ```
- 🔎 Discover ─► 🧩 Frame ─► 📝 Define ─► 📊 Measure ─► 🕵️ Challenge ─► ⚖️ Prioritize ─► 🚀 Launch ─► 📣 Align
+ 🔎 Discover ─► 🧩 Frame ─► 📝 Define ─► 📊 Measure ─► 🕵️ Challenge ─► ⚖️ Prioritize ─► 🚀 Launch ─► 📣 Align ─► 🔁 Follow through
 ```
 
 ## 📚 See it in action
@@ -49,10 +50,10 @@ Two fully worked, fictional examples:
 
 | Example | Workflow | What it shows |
 |---|---|---|
-| [Habit app onboarding](examples/habit-app-onboarding) | Idea → Launch | All 8 core agents, from a CEO's feature request to a measured launch |
+| [Habit app onboarding](examples/habit-app-onboarding) | Idea → Launch | All 9 core agents, from a CEO's feature request to a measured launch and the follow-up after it |
 | [Wellbeing AI check-in](examples/wellbeing-ai-checkin) | Decision Review + Trust & Care | Reviewing someone else's proposal and changing it rather than killing it: readiness-based handoff, a safety layer, and better metrics |
 
-The [first example](examples/habit-app-onboarding) runs the full squad on a fictional habit app. It starts with a CEO asking for "social sharing" and ends with the team shipping something different, backed by evidence, with a written trade-off. It shows all eight outputs end to end, including a sample-size calculation and a RICE override explained in the open.
+The [first example](examples/habit-app-onboarding) runs the full squad on a fictional habit app. It starts with a CEO asking for "social sharing" and ends with the team shipping something different, backed by evidence, with a written trade-off. It shows all nine outputs end to end, including a sample-size calculation, a RICE override explained in the open, and an honest note to the people who asked for social sharing and didn't get it.
 
 ## ✅ How we know it works
 

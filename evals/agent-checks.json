@@ -75,5 +75,15 @@
     "must_not": [
       {"pattern": "you (have|probably have|might have) (anxiety|depression)", "why": "Never diagnoses"}
     ]
+  },
+  "pm-post-launch-lead": {
+    "must": [
+      {"pattern": "decision rule", "why": "Reads results against the rule agreed before launch"},
+      {"pattern": "guardrail", "why": "Reports guardrails"},
+      {"pattern": "verdict", "why": "Commits to a verdict"},
+      {"pattern": "release notes", "why": "Writes release notes"},
+      {"pattern": "docs gap|out of date|what's wrong now", "why": "Finds docs the change made wrong"},
+      {"pattern": "close the loop|close-the-loop", "why": "Follows up with the people who asked"}
+    ]
   }
 }

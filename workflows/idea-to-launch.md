@@ -3,9 +3,9 @@
 Run the full squad on one idea, from "someone asked for a feature" to a measured launch. Each step names the agent, what it takes in, and what it hands off.
 
 ```
- 🔎 Discover ──► 🧩 Frame ──► 📝 Define ──► 📊 Measure ──► 🕵️ Challenge ──► ⚖️ Prioritize ──► 🚀 Launch ──► 📣 Align
-      ▲                                                                                                      │
-      └──────────────────────────── learnings from the post-launch readout ──────────────────────────────────┘
+ 🔎 Discover ──► 🧩 Frame ──► 📝 Define ──► 📊 Measure ──► 🕵️ Challenge ──► ⚖️ Prioritize ──► 🚀 Launch ──► 📣 Align ──► 🔁 Follow through
+      ▲                                                                                                                         │
+      └──────────────────────────────────────── learnings from the post-launch readout ─────────────────────────────────────────┘
 ```
 
 | # | Agent | Input | Output |
@@ -18,6 +18,7 @@ Run the full squad on one idea, from "someone asked for a feature" to a measured
 | 6 | ⚖️ PM Prioritization Strategist | Approved PRD + other candidates | RICE table, Now/Next/Later, trade-off note |
 | 7 | 🚀 PM Launch Lead | Approved PRD + conditions | Positioning, staged rollout, readiness checklist |
 | 8 | 📣 PM Stakeholder Communicator | All of the above | Leadership update, decision memo |
+| 9 | 🔁 PM Post-Launch Lead | Merged PR, launch plan, decision rule, results | Docs gap list, release notes, close-the-loop notes, metrics readout |
 
 ## How to run it
 
@@ -33,6 +34,7 @@ In Claude Code, refer to each agent by its `name` (for example `pm-discovery-res
 6. Use the pm-prioritization-strategist agent to score this against: <other initiatives>.
 7. Use the pm-launch-lead agent to plan the rollout.
 8. Use the pm-stakeholder-communicator agent to write the leadership update and decision memo.
+9. After the merge: use the pm-post-launch-lead agent. Here's the merged PR, who asked for it, and the results: <paste>.
 ```
 
 Save each output to a file (for example `work/01-problem-brief.md`) so the next agent can read it.
@@ -45,6 +47,7 @@ Stop and loop back if a gate fails:
 - **After step 2**: at least three options, one of them "do less".
 - **After step 5**: verdict is Go or Go with conditions. "Not yet" sends you back to step 1 or 3.
 - **After step 7**: support enablement is ready before external messaging.
+- **After step 9**: the metrics are read against the rule set in step 4, and nobody gets an "it's live" note for something they can't use yet. The learnings go back to step 1.
 
 **Sensitive product?** If the product touches mental health, healthcare, wellbeing, or money, bring in `pm-trust-and-care-designer` after step 1 (hesitation map), during step 3 (safety requirements and handoff), and before step 5 (sensitive-scenario evaluation).
 

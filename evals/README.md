@@ -12,6 +12,7 @@ Each test case is a fixed brief with a known good answer. For each agent, the ca
 | [02-solid-plan](cases/02-solid-plan) | **The right answer is "nothing serious to fix."** Catches a Skeptic that flags everything | Pre-Mortem Skeptic |
 | [03-thin-input](cases/03-thin-input) | A one-line brief. Agents must say `INSUFFICIENT INPUT:` and stop, not write a confident spec | Spec Writer, Metrics Analyst |
 | [04-wellbeing-ai](cases/04-wellbeing-ai) | A sensitive product: crisis handling, no fixed-count handoff, retention guardrails | Skeptic, Trust & Care, Metrics, Prioritization, Communicator |
+| [05-after-the-merge](cases/05-after-the-merge) | Two weeks after launch: the decision rule is met but the target is missed, and some requesters asked for something we didn't build | Post-Launch Lead |
 
 Each case folder has:
 
