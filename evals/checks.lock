@@ -1,0 +1,5 @@
+# Fingerprint of every check in agent-checks.json and cases/*/case.json.
+# Written by `python3 evals/check.py --freeze` BEFORE a live run.
+# If a check changes after a run, re-freeze in its own commit and say why
+# in that run's notes, and report the re-scored result separately.
+sha256: cfa88b53ac9139f8f3dd3aafd56457aaadbb6d300d8cac9e87b44f9525679347
