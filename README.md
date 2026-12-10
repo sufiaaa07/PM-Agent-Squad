@@ -108,6 +108,8 @@ Not every comment changes the project, but these did:
 | Most of the work happens after the merge: docs, release notes, telling the customers who asked. | A LinkedIn comment | The 🔁 [Post-Launch Lead](agents/pm-post-launch-lead.md) and an after-the-merge test case |
 | Freeze checks before a run, prove every check can fail, and test the messy middle between a full and a one-line brief. | A Reddit comment on the evals | [Frozen checks, a planted bad answer per check, and a partial-brief case](evals#what-changed-after-feedback) |
 
+I wrote about this in [I Stopped Building in Private. Strangers on Reddit Made My Project Better.](https://medium.com/@sufiaaa07/i-stopped-building-in-private-strangers-on-reddit-made-my-project-better-6eedcd3a470b)
+
 Have feedback? [Open an issue](https://github.com/sufiaaa07/PM-Agent-Squad/issues).
 
 ## 👋 About
