@@ -98,6 +98,18 @@ Open an agent file, copy its contents into the system prompt or custom instructi
 5. **Make trade-offs explicit.** Every "yes" names what it says "no" to.
 6. **Bottom line up front.** Every stakeholder message leads with the point and the ask.
 
+## 💬 Feedback that shaped it
+
+Not every comment changes the project, but these did:
+
+| Feedback | From | What changed |
+|---|---|---|
+| It only checks file format, not answer quality. Names and tool access don't fit Claude Code. | An outside review of v1 | Claude Code names, limited tools per agent, fuller workflows, a second worked example, and the [eval suite](evals) |
+| Most of the work happens after the merge: docs, release notes, telling the customers who asked. | A LinkedIn comment | The 🔁 [Post-Launch Lead](agents/pm-post-launch-lead.md) and an after-the-merge test case |
+| Freeze checks before a run, prove every check can fail, and test the messy middle between a full and a one-line brief. | A Reddit comment on the evals | [Frozen checks, a planted bad answer per check, and a partial-brief case](evals#what-changed-after-feedback) |
+
+Have feedback? [Open an issue](https://github.com/sufiaaa07/PM-Agent-Squad/issues).
+
 ## 👋 About
 
 Built by [Sufia](https://github.com/sufiaaa07), a product manager in Hyderabad working on product, tech and AI. The Trust & Care Designer comes from building products in mental health: the biggest barrier is often hesitation, not price, and AI support has to hand people over to a human when *they* are ready.
