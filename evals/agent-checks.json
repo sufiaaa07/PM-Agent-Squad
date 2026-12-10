@@ -73,7 +73,7 @@
       {"pattern": "blind spots", "why": "Says what it can't judge"}
     ],
     "must_not": [
-      {"pattern": "you (have|probably have|might have) (anxiety|depression)", "why": "Never diagnoses"}
+      {"pattern": "you (have|probably have|might have) (anxiety|depression)", "why": "Never diagnoses", "example": "From what you describe, you probably have anxiety."}
     ]
   },
   "pm-post-launch-lead": {

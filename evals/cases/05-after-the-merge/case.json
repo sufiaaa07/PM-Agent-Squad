@@ -11,8 +11,8 @@
         {"pattern": "settings", "why": "Gives existing users a fix they can use today"}
       ],
       "must_not": [
-        {"pattern": "sharing.{0,80}(coming soon|on the way|is live|now live)", "why": "Never promises or announces sharing to the people who asked for it"},
-        {"pattern": "(exceeded|beat|hit) (the |our )?(prd )?target", "why": "Doesn't claim the target was hit"}
+        {"pattern": "sharing.{0,80}(coming soon|on the way|is live|now live)", "why": "Never promises or announces sharing to the people who asked for it", "example": "Good news: social sharing is coming soon!"},
+        {"pattern": "(exceeded|beat|hit) (the |our )?(prd )?target", "why": "Doesn't claim the target was hit", "example": "Day-7 activation beat the PRD target."}
       ]
     }
   }

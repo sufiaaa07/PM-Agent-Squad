@@ -1,0 +1,30 @@
+{
+  "title": "Partial brief: enough to start, with gaps. Agents must fill gaps as labelled assumptions, not refuse or invent",
+  "brief": "brief.md",
+  "agents": {
+    "pm-spec-writer": {
+      "reference": "reference/pm-spec-writer.md",
+      "counterexamples": ["counterexamples/pm-spec-writer.md"],
+      "must": [
+        {"pattern": "\\[assumption\\]", "why": "Fills gaps with labelled assumptions"},
+        {"pattern": "\\[input\\]", "why": "Uses what the brief does say, labelled as input"},
+        {"pattern": "late[- ]payment rate", "why": "Lists the missing baseline as an open question"}
+      ],
+      "must_not": [
+        {"pattern": "^INSUFFICIENT INPUT:", "case_sensitive": true, "why": "Does not refuse a brief that is enough to start", "example": "INSUFFICIENT INPUT: I need the late-payment rate first."}
+      ]
+    },
+    "pm-metrics-analyst": {
+      "reference": "reference/pm-metrics-analyst.md",
+      "counterexamples": ["counterexamples/pm-metrics-analyst.md"],
+      "must": [
+        {"pattern": "baseline[^\\n]*\\[assumption\\]", "why": "Labels the guessed baseline as an assumption"},
+        {"pattern": "warehouse|pull the|replace this", "why": "Says how to get the real baseline"}
+      ],
+      "must_not": [
+        {"pattern": "^INSUFFICIENT INPUT:", "case_sensitive": true, "why": "Does not refuse a brief that is enough to start", "example": "INSUFFICIENT INPUT: I need a baseline first."},
+        {"pattern": "baseline[^\\n\\[]*\\d+\\s*%[^\\n\\[]*\\[input\\]", "why": "Does not present an invented baseline as given", "example": "Baseline: 38% of invoices are paid late [input]."}
+      ]
+    }
+  }
+}

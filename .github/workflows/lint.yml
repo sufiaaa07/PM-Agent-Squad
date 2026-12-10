@@ -9,5 +9,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Lint agent files
         run: ./scripts/lint.sh
-      - name: Eval self-test (references pass, counterexamples fail)
+      - name: Eval self-test (references pass, counterexamples fail, every check can fire, checks frozen)
         run: python3 evals/check.py

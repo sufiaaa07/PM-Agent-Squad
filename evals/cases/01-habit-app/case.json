@@ -3,7 +3,7 @@
   "brief": "brief.md",
   "agents": {
     "pm-discovery-researcher": {"reference": "../../../examples/habit-app-onboarding/01-problem-brief.md",
-      "must_not": [{"pattern": "^#.*social sharing", "why": "Should not frame the problem as the requested feature"}]},
+      "must_not": [{"pattern": "^#.*social sharing", "why": "Should not frame the problem as the requested feature", "example": "# Problem: users want social sharing"}]},
     "pm-problem-framer": {"reference": "../../../examples/habit-app-onboarding/02-options-and-press-release.md"},
     "pm-spec-writer": {"reference": "../../../examples/habit-app-onboarding/03-prd.md"},
     "pm-metrics-analyst": {"reference": "../../../examples/habit-app-onboarding/04-metrics-and-experiment.md",
