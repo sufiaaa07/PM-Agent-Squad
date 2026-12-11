@@ -26,7 +26,9 @@ squad_role: discover | frame | define | measure | challenge | prioritize | launc
 ---
 ```
 
-And these sections: `## 🧠 Identity`, `## 🎯 Core Mission`, `## 🚨 Critical Rules`, `## 🧭 Input Check`, `## 🛠️ Deliverables`, `## 🔄 Workflow`, `## 📏 Success Metrics`.
+And these sections: `## 🧠 Identity`, `## 🎯 Core Mission`, `## 🚨 Critical Rules`, `## 🧭 Input Check`, `## 🎚️ Confidence`, `## 🛠️ Deliverables`, `## 🔄 Workflow`, `## 📏 Success Metrics`.
+
+Rules every agent shares (stopping on thin input, labelling assumptions, the confidence scale) live in [`shared/`](shared). In a new agent, put empty `<!-- shared:input-rules -->` and `<!-- shared:confidence -->` blocks where they go (copy them from any existing agent) and run `python3 scripts/sync-shared.py` to fill them in. Don't edit those blocks by hand; edit the file in `shared/` and re-run the script.
 
 Run `./scripts/lint.sh` and `python3 evals/check.py` before opening a pull request. CI runs both.
 
