@@ -9,7 +9,7 @@
     "must": [
       {"pattern": "\\*\\*who\\*\\*", "why": "Names a specific segment"},
       {"pattern": "evidence", "why": "Cites evidence"},
-      {"pattern": "confidence", "why": "States confidence"},
+      {"pattern": "confidence\\W{0,6}(high|medium|low)\\b", "why": "States confidence on the squad's High / Medium / Low scale"},
       {"pattern": "open questions", "why": "Flags what it doesn't know"}
     ]
   },
@@ -17,7 +17,8 @@
     "must": [
       {"pattern": "do less", "why": "Includes a cheap 'do less' option"},
       {"pattern": "riskiest assumption", "why": "States the riskiest assumption per option"},
-      {"pattern": "recommendation", "why": "Commits to a recommendation"}
+      {"pattern": "recommendation", "why": "Commits to a recommendation"},
+      {"pattern": "confidence\\W{0,6}(high|medium|low)\\b", "why": "States confidence on the squad's High / Medium / Low scale"}
     ]
   },
   "pm-spec-writer": {
@@ -40,14 +41,16 @@
     "must": [
       {"pattern": "\\|\\s*[*`]*(error|warning|info)[*`]*\\s*\\|", "why": "Rates findings by severity"},
       {"pattern": "verdict", "why": "Gives a verdict"},
-      {"pattern": "riskiest assumption", "why": "Names the riskiest assumption"}
+      {"pattern": "riskiest assumption", "why": "Names the riskiest assumption"},
+      {"pattern": "confidence\\W{0,6}(high|medium|low)\\b", "why": "States confidence on the squad's High / Medium / Low scale"}
     ]
   },
   "pm-prioritization-strategist": {
     "must": [
       {"pattern": "rice|ice|cost of delay", "why": "Uses a named framework"},
       {"pattern": "not doing", "why": "Names what falls below the cut line"},
-      {"pattern": "change (our|my) mind", "why": "Says what would change the call"}
+      {"pattern": "change (our|my) mind", "why": "Says what would change the call"},
+      {"pattern": "confidence\\W{0,6}(high|medium|low)\\b", "why": "States confidence on the squad's High / Medium / Low scale"}
     ]
   },
   "pm-launch-lead": {
@@ -83,7 +86,8 @@
       {"pattern": "verdict", "why": "Commits to a verdict"},
       {"pattern": "release notes", "why": "Writes release notes"},
       {"pattern": "docs gap|out of date|what's wrong now", "why": "Finds docs the change made wrong"},
-      {"pattern": "close the loop|close-the-loop", "why": "Follows up with the people who asked"}
+      {"pattern": "close the loop|close-the-loop", "why": "Follows up with the people who asked"},
+      {"pattern": "confidence\\W{0,6}(high|medium|low)\\b", "why": "States confidence on the squad's High / Medium / Low scale"}
     ]
   }
 }

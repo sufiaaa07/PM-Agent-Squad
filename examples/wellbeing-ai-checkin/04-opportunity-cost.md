@@ -15,6 +15,8 @@ RICE = Reach × Impact × Confidence ÷ Effort
 
 **Recommendation:** build the shorter booking flow first (2 weeks), then the revised check-in. Total 10 person-weeks against the proposal's 6, but with a far lower chance of a harmful or wasted launch.
 
+**Confidence:** Medium. The booking drop-off is measured `[input]`, but the check-in's impact is a 50% estimate. The first two weeks of the experiment would settle it.
+
 **What we'd have to believe for the original proposal to win:** that users don't mind a booking prompt at a fixed point, and that bookings made under that prompt retain as well as others. Neither has evidence today.
 
 ## Assumptions I made

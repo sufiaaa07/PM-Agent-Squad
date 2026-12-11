@@ -27,6 +27,8 @@ Users will finish a 3-step setup. Cheapest test: clickable prototype with 5 new 
 ## Verdict
 **Go with conditions**: (1) prototype test passes (4 of 5 finish setup), (2) permission prompt moved after time selection, (3) decision memo on social sharing sent to the CEO before kickoff.
 
+**Confidence:** Medium. The risks come from the interviews and funnel data, but the verdict leans on the riskiest assumption (users finish a 3-step setup), which hasn't been tested. If the prototype test passes, this becomes High.
+
 ## Assumptions I made
 
 - [assumption] The team has capacity to run a 5-user prototype test before build.

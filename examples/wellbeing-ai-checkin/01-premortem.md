@@ -25,6 +25,8 @@ Talking to an AI makes people *more* ready to talk to a human. Cheapest test: a 
 ## Verdict
 **Go with conditions:** (1) safety layer and scenario tests pass before any user sees it, (2) fixed 5-message prompt replaced, (3) staged experiment instead of a full launch.
 
+**Confidence:** High. The missing crisis handling and the fixed 5-message prompt are in the proposal itself `[input]`, so the conditions don't rest on guesses. Whether the check-in lifts bookings once they're met is a separate open question for the experiment.
+
 ## Assumptions I made
 
 - [assumption] A clinical lead is available to review the scenario set before launch.

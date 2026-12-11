@@ -38,6 +38,8 @@ RICE = Reach × Impact × Confidence ÷ Effort
 
 We are prioritizing Guided First Habit over social sharing because activation is our biggest retention lever and only 2 of 12 churned users mentioned sharing. What we give up: a feature competitors have, for one more quarter. What would change our mind: more than 8% of new users tapping a fake-door share button in week one.
 
+**Confidence:** Medium. The ranking rests on interviews and funnel data, but the impact scores are estimates and demand for sharing is a guess until the fake-door test runs. More than 8% tapping the fake-door button would change the call.
+
 ## Assumptions I made
 
 - [assumption] Impact scores (0.25–3) are team judgment, calibrated against past launches.
