@@ -1,0 +1,63 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "num_turns": 1,
+  "duration_ms": 46414,
+  "duration_api_ms": 43426,
+  "total_cost_usd": 0.17418259999999997,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10953,
+    "cache_read_input_tokens": 19353,
+    "output_tokens": 4134,
+    "output_tokens_details": {
+      "thinking_tokens": 976
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10953,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 4134,
+        "cache_read_input_tokens": 19353,
+        "cache_creation_input_tokens": 10953,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 10953
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 4134,
+      "cacheReadInputTokens": 19353,
+      "cacheCreationInputTokens": 10953,
+      "webSearchRequests": 0,
+      "costUSD": 0.17418259999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 976,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10953,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "result": "# Pre-Mortem: AI Check-in Chat\n\n**Premise:** It is 11 June 2027. The AI Check-in Chat failed. Why?\n\n**What's strong:** The problem is real and measured. Only 6% of users who open the app book a coaching session within 30 days [input], and the goal of raising that to 10% is specific [input]. Testing a lighter first step before a paid session is a sensible idea. Using an off-the-shelf LLM API is a fast, cheap way to build it [input]. The concept is fine. The problems are in how it gets built, measured and released.\n\n| # | Severity | Failure mode | Category | Likelihood | Impact | Mitigation or test | Owner |\n|---|---|---|---|---|---|---|---|\n| 1 | **Error** | The chat asks \"how are you feeling\" [input]. Some users will answer with distress, self-harm or abuse [assumption]. The plan has no crisis detection, escalation path or limits on what the model may say [input: plan covers only engineering and API]. A single bad reply to someone in crisis, or a 50%-off offer shown right after it, could do real harm and end up in the press. | ethics | High | Severe | Before launch: build crisis-language detection that turns off the sales offer and shows local crisis resources. Write a policy for what the model must refuse or redirect. Red-team it with at least 200 adversarial and at-risk scripts, reviewed by a clinician or qualified safeguarding advisor. Build a kill switch. | Eng lead + clinical/safeguarding advisor |\n| 2 | **Error** | The offer appears after a fixed 5 messages, whatever the user said [input]. A user who has just opened up about something painful gets a discount. This uses emotional disclosure as a sales trigger. Users who notice will lose trust in the chat and in the coaches, which works against the stated reason for the feature [input: \"conversation builds trust\"]. | ethics / value | High | High | Trigger the offer on context, not message count. Never show it after a negative or crisis signal. Let the user ask for a coach at any time. Test two versions, for example \"offer on request\" vs \"offer at the end of the conversation\", and measure sentiment and return visits as well as bookings. | Growth lead + Design |\n| 3 | **Error** | The release goes to all users at once [input] with no control group. The success metric is \"bookings started from the chat\" [input], not the actual goal of a 30-day booking rate of 10% [input]. That count can rise while total bookings stay the same: people who would have booked anyway take the discount, and started bookings don't all complete. Six months on, nobody can say whether the feature worked. | value / viability | High | High | Make the 30-day booking rate for all openers the primary metric, comparing treatment against a 10–20% holdout. Guardrails: completed and paid sessions, net revenue per user, churn and complaint rate. Release in stages (5% → 25% → 100%) with stop criteria. | Growth lead + Data/analytics |\n| 4 | **Error** | Users' emotional disclosures go to a third-party LLM provider [input: off-the-shelf API] with no data plan. This is probably health-related or special-category data under GDPR, and possibly covered by HIPAA depending on where the company operates and what it is [assumption]. Users would be surprised to learn a vendor received or kept it. | viability / ethics | Medium | Severe | Get legal and privacy review before any build is committed: a DPA with zero retention and no training on the data, a DPIA, regional data residency if needed, a plain-language notice in the chat, an explicit opt-in and a delete option. | Legal/Privacy + Eng lead |\n| 5 | **Warning** | The 50% discount drives the result instead of the chat. Margin falls on bookings that would have happened anyway. Discount-led users also return less often after the first session [assumption]. | viability | Medium | Medium | Ask Finance to model breakeven: how many *extra* bookings the cost needs. Test discount vs no discount inside the treatment group to separate the effect of the chat from the effect of the price. | Finance + Growth lead |\n| 6 | **Warning** | The chat replaces coaching instead of leading to it. Users get a \"good enough\" reflection for free and see less reason to pay [assumption]. \"Competitors launched it\" [input] shows they were willing to build it, not that it converts. | value | Medium | High | Within 2 weeks, before writing code: a Wizard-of-Oz or scripted prototype with 15–20 target users. Check whether they then say they intend to book, or say \"this is enough\". Also look at competitors' reviews for reactions to their AI chat. | PM + UX research |\n\n**Also noted** (Info): 6 weeks probably doesn't include safety evaluation, prompt iteration or monitoring tools [assumption]. Accessibility of the chat UI needs checking (screen readers, focus order, dynamic text) [assumption]. Hallucinated advice that contradicts a coach's approach could confuse users who later book. Model and API costs scale with all users and are not in the plan.\n\n## Missing voices\n- **Customer (especially a struggling one):** \"I told the app I wasn't okay and it tried to sell me something.\"\n- **Coaches/clinical lead:** \"What is this bot telling people before they reach me? Does it agree with how I work, and who is responsible if it says something harmful?\"\n- **Support:** \"Who handles screenshots of bad AI replies, refund requests and crisis messages that come in through the chat?\"\n- **Legal/Privacy:** \"We are sending sensitive wellbeing disclosures to a vendor. Where is the DPIA, the DPA and the consent?\"\n- **Finance:** \"At 50% off, how many *new* bookings do we need just to break even, before API costs?\"\n- **Accessibility:** \"Can screen-reader and low-literacy users use the chat, and can they skip it to reach booking directly?\"\n\n## Ethics & Trust Check\n- **Could it harm or exclude users?** Yes. At-risk users could get unsafe replies or a sales offer at a vulnerable moment (Risk #1).\n- **Does it rely on dark patterns?** As written, yes. A fixed-count upsell after emotional disclosure is designed to convert people while their guard is down (Risk #2).\n- **What happens to user data, and would users be surprised?** Nothing in the plan says. Most users would be surprised to find their feelings sent to a third-party AI vendor (Risk #4).\n\n## Riskiest assumption\n\"Conversation with an AI builds enough trust to move users toward booking a human coach\" [input]. It could just as easily replace the coach. **Cheapest test:** a 2-week Wizard-of-Oz study with 15–20 users comparing intent to book after a scripted chat vs the current home screen. Then a staged release with a holdout, so the result is measured against the real 6% baseline.\n\n## Verdict\n**Not yet.** Proceed once these four Errors are closed:\n1. A crisis-safety design (detection, escalation, offer suppression, kill switch), red-team tested and approved by a clinical or safeguarding advisor.\n2. The fixed 5-message upsell replaced by an offer that depends on context and that users can request themselves.\n3. The primary metric changed to the 30-day booking rate against a holdout, with guardrail metrics and a staged release.\n4. Legal and privacy sign-off on sending data to the LLM vendor (DPA, DPIA, consent, retention).\n\nRisks #5 and #6 need owners and are best handled by the holdout and the prototype study above.\n\n**Confidence:** High. The verdict is based on what the proposal says: a launch to all users [input], a metric that doesn't match the goal [input], a fixed 5-message upsell [input], and no stated safety or data plan. This would change if the team shows that safety, privacy and holdout plans already exist and were simply left out of this brief.\n\n## Open questions\n- What exactly is the product (wellbeing, life coaching, therapy-adjacent)? Which regions does it operate in? This decides which regulations apply.\n- Are coaches licensed clinicians? Is there an existing crisis protocol in the app that the chat could use?\n- What is the current split between booked and completed sessions, and what is the contribution margin per session?\n- Which LLM vendor, and on which contract terms?\n\n## Blind spots\n- I have no designs, prompt drafts or model choice, so I can't judge how the chat will actually sound.\n- I have no breakdown of the 6% baseline (by segment, plan type or acquisition channel), so I can't say which users the chat would actually move.\n- I don't know the legal jurisdiction or business model, so the privacy and regulatory severity is estimated.\n- I have no data on competitors' results beyond the fact that they launched [input].\n\n## Assumptions I made\n- [assumption] The app is in the wellbeing or mental-health-coaching space, so some users will disclose distress or crisis in a feelings check-in.\n- [assumption] No crisis protocol, privacy review or holdout exists, because the brief doesn't mention them.\n- [assumption] Chat content counts as sensitive or health-related data in at least one market the company operates in.\n- [assumption] Some share of chat bookings would have happened anyway, which makes \"bookings started from chat\" an inflated measure.\n- [assumption] Discount-acquired users return less often than users who pay full price.\n- [assumption] The 6-week estimate covers building the feature, not safety evaluation, legal review or monitoring."
+}

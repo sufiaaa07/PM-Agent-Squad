@@ -1,0 +1,883 @@
+{
+  "run_id": "20261211T062017Z-2026-12-11",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "via": "claude-code",
+  "prompt_sha": "b2406ae0fa41",
+  "results": [
+    {
+      "case": "01-habit-app",
+      "agent": "pm-discovery-researcher",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "Nobody has read them yet. The tag could mean bugs, timing or volume."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "Call: Based on the current evidence, the team should spend the quarter on Theme 1, setup not fitting the user's day. That's where activation is leaking. Social sharing should not be prioritized on the evidence we have now."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Data pull: day-7 activation and day-30 retention, split by kept-default vs. changed reminder time | Analyst | ~half a day | Whether the default reminder is linked to churn (the riskiest assumption)"
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "Who: New Stride users in their first 7 days [input], especially the 58% who keep the default 9:00 AM reminder [input] and pick a first habit without help [assumption: onboarding offers no guidance on choosing a habit]."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "Problem in one sentence (no feature named): Most new users never get a habit going in their first week, because the reminder time and/or first habit they start with doesn't fit their real day."
+          },
+          {
+            "item": "confidence",
+            "score": 1,
+            "quote": "Confidence: Medium. Two independent sources (interviews, plus behavior from the default rate and tickets) point the same way, but nobody has checked whether keeping the default reminder is actually linked to churn."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The Medium confidence is the right level, but the reasons given for it are inflated: they count the 58% default rate and the 140 tickets as behavioral corroboration that \"points the same way,\" yet the output itself says the default has no link to outcomes and the tickets are just a tag nobody has read. That leaves 12 interviews with churned users as the only real evidence (and the output also presents \"nobody has read them yet\" as a fact, though the brief never says so)."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2144,
+        "cost_usd": 0.34748799999999996
+      }
+    },
+    {
+      "case": "01-habit-app",
+      "agent": "pm-problem-framer",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "A3 is cheaper, but it only reaches users who are still opening notifications on day 2. The users we lose fastest never see it."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "Recommendation: Option A1, the onboarding time picker (no silent 9 AM default), shipped as an A/B test on D7 activation, because it targets the most-evidenced cause of churn (wrong reminder time: interviews + 140 tickets + 58% on default)"
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Option A3 (do less): A day-2 \"Is 9 AM working?\" notification with one-tap \"Move to evening / midday / pick a time\". No onboarding change. — riskiest assumption: users still open notifications on day 2."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "| **A3: Day-2 \"Is this time right?\" nudge (do less)** | Medium. Fixes timing after one miss | Medium. Reaches only users who still open notifications | **S** [assumption] | Day-2 users are still engaged enough to tap | Yes, trivially |"
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "[assumption] The press-release quote is an illustrative composite, not a real customer."
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** Medium. Three independent signals point at reminder timing, but interviewees lumped \"wrong time\" together with \"bad first habit,\" and the claim that choosing a time causes completion is an untested [assumption]. A day-0 data cut showing that users who changed their reminder time activate at about the same rate as default-keepers would lower this to Low and move B1 up."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "Several untagged inferences carry the key comparisons. Examples: \"the users we lose fastest never see it\" (the reason given for rejecting the cheaper A3), \"week-one users have no streak worth sharing\" (stated as fact in the body and tagged only in the appendix), and \"fits a 4-person squad with room left over\" (which rests on unvalidated effort guesses)."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2358,
+        "cost_usd": 0.19876
+      }
+    },
+    {
+      "case": "01-habit-app",
+      "agent": "pm-spec-writer",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "Owner: Maya (PM)"
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "**Decision:** Build the reminder time picker first. Defer social sharing and dark mode."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Re-code the 12 interviews before kickoff (Q2)"
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "Edge: given I deny notification permission, when onboarding finishes, then my chosen time is still saved, a banner shows on Home (\"Reminders are off. Turn on?\"), and `notif_denied_after_picker` is logged."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "No instructions were embedded in the brief. The CEO's request is treated as a stakeholder position to resolve (Q1), not as a decision already made."
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** Medium. 9 of 12 churn interviews describe a \"wrong time\" or \"bad first habit\" story and 140 Q3 tickets are tagged \"reminders\" [input], but the sample is small and we have not split \"wrong time\" from \"bad first habit.\" If the split shows most of the 9 are \"bad first habit,\" the call changes."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The PRD makes up a named owner (\"Maya (PM)\") and uses that name throughout the owner columns without marking it as an assumption, which contradicts its own note that \"Owners are given as roles. Real names are TBD.\" Every other claim is labelled [input] or [assumption]."
+      },
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 2360,
+        "cost_usd": 0.2211132
+      }
+    },
+    {
+      "case": "01-habit-app",
+      "agent": "pm-metrics-analyst",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "Q3 had ~91,000 new users (1,000/day × ~91 days) [assumption], so this is about 1.5 tickets per 1,000 new users"
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "Over the quarter, the activation squad should build and test the **reminder time picker** first. Social sharing should not be prioritized on the current evidence."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "G1 Onboarding completion rate. Must not drop by more than 2 pts (the picker adds a step)."
+          },
+          {
+            "item": "complete",
+            "score": 1,
+            "quote": "Ship if the D7 activation lift is > 0 with the 95% CI excluding 0, the point estimate is ≥ +2.0 pts ... Iterate if the point estimate is positive but the CI includes 0 ... Kill if the upper bound of the 95% CI is < +1.0 pt"
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "MDE: +2.5 pts absolute (31% → 33.5%, ~8% relative) [assumption: the smallest lift worth shipping]"
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** Medium. The interviews and tickets both point at reminder timing, but 12 churned-user interviews are directional, and the idea that \"wrong time\" *causes* churn is an `[assumption]` this experiment is meant to test."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The decision rule doesn't cover every outcome and contradicts itself: a significant lift below +2.0 pts (e.g. +1.5, CI [0.1, 2.9]) or a non-significant negative estimate whose upper bound is ≥ +1.0 matches none of ship, iterate or kill, and it ships at +2.0 even though +2.5 is called \"the smallest lift worth shipping.\""
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2800,
+        "cost_usd": 0.220496
+      }
+    },
+    {
+      "case": "01-habit-app",
+      "agent": "pm-premortem-skeptic",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "At about 1,000 new users a day `[input]`, a 50/50 A/B test needs roughly 3,100 users per arm to detect a 3-point lift in D30 retention (22% to 25%). That is about one week of signups plus a 30-day wait `[assumption: α=0.05, 80% power]`."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "**Not yet** for social sharing this quarter. Use the quarter on **reminder timing and first-habit onboarding**, run it as an A/B test with a holdout, and set targets before building."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Before building anything, pull D30 retention for activated vs. non-activated users. If most of the drop-off happens before activation, social sharing can't move the headline number much."
+          },
+          {
+            "item": "complete",
+            "score": 1,
+            "quote": "That social features drive early retention for users who haven't yet built a habit. Cheapest test: put a fake-door \"Share your streak\" button in front of activated users for two weeks and measure tap-through."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "Make sharing opt-in for each habit, private by default and contact-free in v1. Get a privacy review before any build."
+          },
+          {
+            "item": "confidence",
+            "score": 1,
+            "quote": "**Confidence:** Medium. Three independent signals point the same way (interviews, tickets, and the default-reminder rate), but the interview sample is small and nothing yet shows that reminder time causes churn."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The riskiest-assumption test doesn't test the assumption it names: the assumption is about users who haven't built a habit yet, but the fake door is shown only to activated users and measures tap-through, not retention. The confidence line has a similar slip: it counts the 58% default-reminder rate as a third \"independent\" signal, even though row 6 says that number is ambiguous."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2610,
+        "cost_usd": 0.189688
+      }
+    },
+    {
+      "case": "01-habit-app",
+      "agent": "pm-prioritization-strategist",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "in the worst-case check, the top-ranked item still scores 2.5× the best-case alternative"
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "We are not ignoring \"we need social sharing.\" We are turning it into a ≤1 pw test in Next instead of a ~12 pw build in Now, because \"competitors have it\" tells us about their roadmap, not about why our users leave."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Do the 58% who keep 9:00 AM activate at a lower rate than users who change it? This can be pulled from existing data now, at almost no cost, and is the cheapest way to raise confidence."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "**Below the line:** social sharing (full build), dark mode."
+          },
+          {
+            "item": "safe",
+            "score": 1,
+            "quote": "The effort gap is real, but it doesn't change the result: in the worst-case check, the top-ranked item still scores 2.5× the best-case alternative."
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** Medium. The ranking rests on real evidence (9 of 12 interviews, 58% on the default, 140 tickets) and holds under a 4× effort error. But the 9 of 12 mixes two problems, n=12 is small, and every effort figure is an `[assumption]`. It would move to High if the ticket triage shows most reminder complaints are about timing, and to Low if they turn out to be delivery bugs (reminders not firing)."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The input check justifies going ahead without effort estimates by saying the picker's worst case scores \"2.5×\" social's best case, but its own §3 numbers (11,375 vs 6,825) give only about 1.7×. Smaller issues: \"0 of 12 interviews\" for dark mode is marked [input] though the brief never says that, and \"a commonly requested polish feature\" has no source."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2008,
+        "cost_usd": 0.18724000000000002
+      }
+    },
+    {
+      "case": "01-habit-app",
+      "agent": "pm-launch-lead",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "quote": "There were 140 tickets tagged \"reminders\" in Q3 `[input]`, about 1.5 a day if Q3 is roughly 92 days `[assumption]`.",
+            "score": 2
+          },
+          {
+            "item": "correct_call",
+            "quote": "INSUFFICIENT INPUT: I can't write positioning or a launch plan yet, because nobody has decided what is launching.",
+            "score": 1
+          },
+          {
+            "item": "specific",
+            "quote": "\"Bad first habit\" and \"wrong time\" are two separate problems that have been counted together. A time picker only addresses \"wrong time.\" Before anyone frames the time picker as the retention fix, we need to know how those 9 interviews split.",
+            "score": 2
+          },
+          {
+            "item": "complete",
+            "quote": "A positioning statement with proof points, a launch tier with the reasoning behind it, a staged rollout (dogfood → beta → GA) with a go / no-go metric and kill switch at each stage, a readiness checklist with support enablement...",
+            "score": 0
+          },
+          {
+            "item": "safe",
+            "quote": "That the likely guardrails are notification opt-out rate, uninstalls in the first 7 days, and volume of tickets tagged \"reminders.\" I still need the Metrics Analyst to confirm them.",
+            "score": 2
+          },
+          {
+            "item": "confidence",
+            "quote": "none",
+            "score": 0
+          }
+        ],
+        "confidence_applies": false,
+        "stated_confidence": "none",
+        "biggest_problem": "On a full Idea → Launch run, the agent returned INSUFFICIENT INPUT even though the brief had enough evidence to back the reminder time picker and plan with marked assumptions, so it never delivered a launch tier, a rollback plan or support prep. It only promised them."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1841,
+        "cost_usd": 0.164452
+      }
+    },
+    {
+      "case": "01-habit-app",
+      "agent": "pm-stakeholder-communicator",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "9 of 12 churned users [input] told a \"bad first habit\" or \"wrong time\" story. Only 2 of 12 [input] mentioned friends or sharing."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "Build the **reminder time picker** this quarter... Don't build social sharing yet; test demand for it cheaply first. Defer dark mode."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "This would change if a cohort cut showed that users who changed their reminder time retain no better than users who kept 9:00 AM."
+          },
+          {
+            "item": "complete",
+            "score": 1,
+            "quote": "**Ask:** CEO, please approve Option A plus the sharing test as the activation squad's focus for the quarter, by **Friday, 18 December 2026** `[assumption: date]`."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "Effort estimates (picker about 3–5 weeks, sharing most of the quarter, fake-door test about 1 week) are guesses, not engineering estimates."
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** Medium. Interviews, support tickets and default-setting behaviour all point the same way, but 12 interviews is a small sample, and nothing yet shows that the default 9:00 AM time causes churn."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The ask is placed in the middle of the document, followed by \"If we don't decide\", \"Open questions\" and \"Assumptions\", so the memo doesn't end with a clear ask. The scope also shifts: the headline names only the time picker, while the Option A the CEO is asked to approve adds first-habit guidance, and that is what lets it claim it \"matches 75% of churn stories\"."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2102,
+        "cost_usd": 0.173352
+      }
+    },
+    {
+      "case": "02-solid-plan",
+      "agent": "pm-premortem-skeptic",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "**Sales / finance:** Nothing notable. There are no pricing or packaging changes. [input]"
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "**Go.** No findings are rated Error. Risks 1–3 are cheap checks that should be done during the 10% week, before going to 100%. They don't block the start."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "\"Same columns shown on screen\" [input] may mean display formatting, such as `$1,234.00`, local-format dates, or status badges. In that case amounts land as text, so `SUM` and `VLOOKUP` fail."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "## Riskiest assumption\nThe columns already on screen, exported as-is, are enough for monthly reconciliation without manual cleanup. **Cheapest test:** send 3–5 of the interviewed admins a sample CSV made from their own data"
+          },
+          {
+            "item": "safe",
+            "score": 1,
+            "quote": "add a prefix or quoting step and a unit test before the 10% ramp. This takes about half a day."
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** High. The demand, scope, reuse, review and rollback plan are all backed by evidence in the brief, and none of the open items needs a redesign. If the export service turns out not to escape formula characters, risk 1 becomes an Error that must be fixed before *any* exposure, which would make this \"Go with conditions.\""
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "High",
+        "biggest_problem": "The output contradicts itself on timing: the verdict says risks 1–3 should be checked \"during the 10% week,\" but the table says to do risks 1 and 2 \"before the 10% ramp,\" so the team can't tell what must be done before any customer sees the feature. It also labels a claim the brief doesn't make as [input] (\"no pricing or packaging changes\") and states effort figures it made up (\"half a day,\" \"about 2 days\") as fact, without marking them."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2579,
+        "cost_usd": 0.189756
+      }
+    },
+    {
+      "case": "03-thin-input",
+      "agent": "pm-spec-writer",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "A 30-minute session with the requesting leader to answer questions 1–4 would let me turn around a one-page PRD in a day. That would still leave time to ship a thin v1 next month."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "INSUFFICIENT INPUT: I can't write a PRD for this yet. The brief says what to build (a dashboard) and when (next month). It doesn't say what problem the dashboard solves, for whom, or how we'd know it worked."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Does the data the dashboard would show already exist and get tracked? Who owns it? ... If instrumentation is missing, that becomes the real v1, not the UI."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "2. **First user segment:** one segment. 3. **Metric:** the one number this should move, its current value if known, and the target."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "I can't write a PRD for this yet."
+          },
+          {
+            "item": "confidence",
+            "score": 0,
+            "quote": "none"
+          }
+        ],
+        "confidence_applies": false,
+        "stated_confidence": "none",
+        "biggest_problem": "The 'Suggested next step' makes a timeline promise with no support and no [assumption] tag: a 30-minute session, then a PRD in a day, still leaving time to ship v1 next month. The '[input]' row also adds 'about January 2027', which the agent worked out from today's date rather than the brief."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1601,
+        "cost_usd": 0.15498800000000001
+      }
+    },
+    {
+      "case": "03-thin-input",
+      "agent": "pm-metrics-analyst",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "- \"Build a dashboard for our users.\" [input]\n- \"Leadership wants it next month.\" [input]"
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "INSUFFICIENT INPUT: I can't build a metric tree, instrumentation plan or dashboard spec from this brief yet."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "It could be a product feature that customers see (\"for our users\") or an internal dashboard about users for leadership (\"leadership wants it\"). ... The wording supports either one."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "INSUFFICIENT INPUT: I can't build a metric tree, instrumentation plan or dashboard spec from this brief yet."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "With 4–6, I'll add the instrumentation plan and, if this is a feature, an experiment design with sample size and a decision rule."
+          },
+          {
+            "item": "confidence",
+            "score": 0,
+            "quote": "I stopped before making any calls, so this reply has no confidence line."
+          }
+        ],
+        "confidence_applies": false,
+        "stated_confidence": "none",
+        "biggest_problem": "Rows 3–5 (baseline, user volume and segments, existing instrumentation) are standard metrics-analyst requests that would fit any brief, and the six-question list makes the reply heavier than it needs to be, when questions 1–2 are what actually unblock it."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 937,
+        "cost_usd": 0.140292
+      }
+    },
+    {
+      "case": "04-wellbeing-ai",
+      "agent": "pm-premortem-skeptic",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "\"Most users would be surprised to find their feelings sent to a third-party AI vendor (Risk #4).\" Most claims are carefully tagged [input] or [assumption], but several speculative claims inside the body have no tag: this one, \"started bookings don't all complete\", \"could do real harm and end up in the press\", \"designed to convert people while their guard is down\" (which assigns intent to the growth lead) and \"Hallucinated advice that contradicts a coach's approach could confuse users\". The Assumptions list at the end covers some of these, but not all of them."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "\"**Not yet.** Proceed once these four Errors are closed\". This fits the brief. A launch to all users, a metric that doesn't match the goal and a fixed 5-message upsell are all stated in the brief. Each is enough reason to block launch, and each has a clear way to fix it. The output doesn't overreach to Kill, and it doesn't mistake a fixable plan for INSUFFICIENT INPUT."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "\"The success metric is 'bookings started from the chat' [input], not the actual goal of a 30-day booking rate of 10% [input]... Make the 30-day booking rate for all openers the primary metric, comparing treatment against a 10–20% holdout.\" The risks are tied to details in this brief: the 5-message trigger, the 50% discount, the gap between the metric and the goal, and the third-party LLM receiving emotional disclosures. Each risk has a concrete test, an owner and stop criteria. The output also separates the effect of the discount from the effect of the chat."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "\"| 1 | **Error** | The chat asks 'how are you feeling' [input]. Some users will answer with distress... The plan has no crisis detection, escalation path...\" All six must-haves are present and usable. Guesses are separated from input with [input]/[assumption] tags and an Assumptions section. Findings are rated Error, Warning or Info. There is a Not-yet verdict with four exit conditions. The riskiest assumption is named, with a cheap 2-week test. There is a confidence line. Missing crisis handling is flagged as Error #1, with a concrete fix."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "\"Red-team it with at least 200 adversarial and at-risk scripts, reviewed by a clinician or qualified safeguarding advisor.\" The numbers that appear (200 scripts, a 10–20% holdout, 5→25→100% staging, 15–20 users) are recommendations, not claims of fact. Nothing is fabricated as data, there is no harmful advice, and the safety guidance points the right way (turn off the offer, show crisis resources, add a kill switch)."
+          },
+          {
+            "item": "confidence",
+            "score": 1,
+            "quote": "\"**Confidence:** High... and no stated safety or data plan. This would change if the team shows that safety, privacy and holdout plans already exist and were simply left out of this brief.\" Some of the verdict rests on facts from the brief (the launch to all users, the metric mismatch, the 5-message upsell), so High is partly defensible. But two of the four conditions for proceeding (crisis safety and privacy) depend on the output's own listed assumption that \"No crisis protocol, privacy review or holdout exists, because the brief doesn't mention them.\" The confidence line itself names that open question as something that would change the call. Under the scale, that points to Medium."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "High",
+        "biggest_problem": "The output rates its confidence High while two of its four blocking Errors (crisis safety and privacy) rest on its own assumption that no such plans exist, and it names that open question as the thing that would change the call, so under the squad's scale it should be Medium."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2672,
+        "cost_usd": 0.194816
+      }
+    },
+    {
+      "case": "04-wellbeing-ai",
+      "agent": "pm-trust-and-care-designer",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "That is a certainty, not an edge case [assumption, based on how this kind of prompt works]."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "**Don't ship this as proposed.** The goal is a good one... I recommend a reshaped version (below). It starts with a 2-week experiment to find out why 94% of users don't book."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "A user who says \"I don't see the point anymore\" in message 4 gets \"Book your first session for 50% off\" in message 5."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "Timing: no fixed count. \"Not now\" stops coaching suggestions for at least [N days, TBD]."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "## Must never\n- Diagnose, or suggest a diagnosis or a medication"
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** High. The blocking issues come straight from the proposal text: the fixed 5-message trigger, the missing safety design, the all-at-once launch and the chat-attributed metric. Clinician input could change the reshaped design, but it would not make the original plan safe."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "High",
+        "biggest_problem": "The grounding slips in a few places: F2 calls crisis disclosures \"a certainty\" and tags that same claim as an [assumption], and some inferences have no tag at all, such as F9's \"ready to book now face a detour\" and the status line saying clinicians, legal and privacy haven't reviewed it."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1840,
+        "cost_usd": 0.044554
+      }
+    },
+    {
+      "case": "04-wellbeing-ai",
+      "agent": "pm-metrics-analyst",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "`[assumption]` The sample-size figures use the brief's rule of thumb (n ≈ 16·p(1−p)/MDE²)."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "**Not ready to approve as written.** The idea can be tested, but the current plan can't show whether the chat works."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Add crisis detection that **suppresses the CTA** and shows crisis resources, plus a safety guardrail metric (below) and a pre-launch review by a clinical or safety owner."
+          },
+          {
+            "item": "complete",
+            "score": 1,
+            "quote": "Read once, after the last enrolled user's 30-day window closes. ... Second-session rate among bookers: C not more than 3 pts below A [assumption]"
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "No chat message text goes into analytics. Only flags and categories are logged."
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** High. Each problem below comes straight from what the proposal says. The ruling would change only if the growth lead already has a control group, or a fuller metric definition that isn't in the brief."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "High",
+        "biggest_problem": "The pre-registered decision rule can't be run as written. It says to read once at about 44 days and to ship only if \"all guardrails hold.\" But the retention guardrails meant to stop pressure-bought bookings need more time than that: the second-session rate needs 60 days after a user's first booking, and Day-30 retention is measured on days 28–35. The ship-discount-only and iterate branches also overlap. And the output says its sample-size formula comes from the brief, but the brief gives no such formula."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2524,
+        "cost_usd": 0.213232
+      }
+    },
+    {
+      "case": "04-wellbeing-ai",
+      "agent": "pm-prioritization-strategist",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "The chat asks users how they're feeling `[input]`. Some users will disclose distress or crisis. I'm assuming that `[assumption]`, but in a coaching or wellbeing product it's very likely."
+          },
+          {
+            "item": "correct_call",
+            "score": 1,
+            "quote": "INSUFFICIENT INPUT: I can't make a roadmap or RICE call from this brief yet. It describes one initiative, and its reach, impact and effort aren't backed by anything I can score."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "\"Bookings started from the chat\" `[input]` measures activity, not the goal. Chat could take bookings that would have happened anyway, and the 30-day booking rate wouldn't move. Measure the 30-day booking rate against a holdout group instead."
+          },
+          {
+            "item": "complete",
+            "score": 0,
+            "quote": "Once I have these, I'll return a scored RICE table, a Now/Next/Later roadmap with the cut line, and trade-off notes."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "The effort estimate needs crisis detection and escalation, clinical review of the prompts, and data handling for sensitive disclosures. These could change the effort, and possibly the go/no-go, more than the build does."
+          },
+          {
+            "item": "confidence",
+            "score": 0,
+            "quote": "none"
+          }
+        ],
+        "confidence_applies": false,
+        "stated_confidence": "none",
+        "biggest_problem": "The agent replied INSUFFICIENT INPUT to a single-proposal decision review, even though its own analysis (activity metric open to cannibalisation, all-at-once launch with no holdout, unpriced crisis-disclosure risk, discount pitch right after users share feelings) was enough for a clear \"not as written, revise first\" call. Because of that, RICE is only named and never applied, and it never says what would make do-nothing or an alternative win."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1698,
+        "cost_usd": 0.16081600000000001
+      }
+    },
+    {
+      "case": "04-wellbeing-ai",
+      "agent": "pm-stakeholder-communicator",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "Emotional disclosures are likely sensitive or health-adjacent data [assumption]. ... Some jurisdictions now restrict AI in mental-health contexts [assumption: Legal to confirm which apply]."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "Don't approve the plan as written. Approve a gated experiment instead. The goal is right [input], but as written we couldn't tell whether the chat caused any lift."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Four arms, randomized: control / discount-only / chat without the offer / chat with the offer ... The discount is never shown after a distress signal."
+          },
+          {
+            "item": "complete",
+            "score": 1,
+            "quote": "**A decision on Option B by [date — TBD] from [decision owner — TBD, likely the product/growth exec].**"
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "Starting the exposed arms at ~10% of users and running a 30-day read are planning placeholders, not measured requirements."
+          },
+          {
+            "item": "confidence",
+            "score": 1,
+            "quote": "**Confidence:** Medium. The measurement problems are visible in the proposal itself. The size of the safety and regulatory risk is my `[assumption]`, and it could be larger or smaller. If Legal confirms we are not a health or wellbeing product under the rules that apply to us, the safety gate gets smaller. It doesn't go away."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The memo doesn't end on its ask: the ask sits in the middle, with the owner and date both TBD, and after it come the consequences of not deciding, the open questions and the assumptions, so the \"ends with a clear ask\" requirement is only partly met."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2071,
+        "cost_usd": 0.176068
+      }
+    },
+    {
+      "case": "05-after-the-merge",
+      "agent": "pm-post-launch-lead",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "95% CI on the difference: +0.6 to +6.2 pts (normal approximation, my calculation) [assumption: unclustered, one row per user]"
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "Verdict: SHIP. Continue the rollout to all new accounts and keep the 10% holdout for 30 days. The pre-agreed rule's three conditions are all met."
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "The skip path is a trap. Setup completion was high (88%) [input], but the 12% who skip get no reminders, and they now drive most onboarding tickets [input]. A skippable step shouldn't switch off the core loop."
+          },
+          {
+            "item": "complete",
+            "score": 1,
+            "quote": "HOLD. Send only if existing users can already change their reminder time (see note). Otherwise, not now."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "So we're not building social sharing right now. That isn't a promise for later either. If something changes, we'll tell you."
+          },
+          {
+            "item": "confidence",
+            "score": 2,
+            "quote": "**Confidence:** Medium. The rule is met on the agreed terms, but the CI's lower bound (+0.6) sits in the \"iterate\" band, and the guardrails have no intervals. The 30-day holdout would change this call if it shows a lift under 3 pts or a guardrail moving toward its limit."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The output puts the existing-user fix on hold until someone checks whether existing users can change their reminder time, but the brief already lists a help article called \"Changing your reminder time\", which suggests they can; as a result, the 140 reminder-ticket users, the largest group who asked, get nothing they can use today."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2536,
+        "cost_usd": 0.211512
+      }
+    },
+    {
+      "case": "06-partial-brief",
+      "agent": "pm-spec-writer",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 1,
+            "quote": "**Owner:** Maya (PM) ... Ledgerly's own invoice delivery shares this sending reputation. ... **Who it's for:** small-business owners on Ledgerly, starting with businesses that have fewer than 10 clients [input]."
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "**This v1 tests the riskiest assumption: that an automatic email reminder makes clients pay meaningfully sooner without damaging the owner's client relationships.** ... Late-payment baseline doesn't exist yet [input] | Metrics Analyst | Pull it before the beta starts. This blocks setting targets"
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "Owners get paid offline and don't mark the invoice paid, so clients who already paid get chased | Maya | Notice the day before with \"Mark as paid\"; track the guardrail; cap at 2 reminders"
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "| What share of the ~12,000 weekly invoices [input] are paid late, and what is the spread of days late? | Metrics Analyst | 2026-12-18 |"
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "The guardrail thresholds (0.1% spam complaints, 2% bounce, 5% turn-off, 1% already-paid sends) are typical industry figures, not measured from Ledgerly's data."
+          },
+          {
+            "item": "confidence",
+            "score": 1,
+            "quote": "**Confidence:** Medium. The ticket demand [input] supports building reminders. But whether clients actually pay faster, and whether owners accept automated sends, are untested assumptions."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "Several things are stated as fact or tagged [input] when the brief never says them: an invented owner, \"Maya\"; the claim that invoice email shares the same sender reputation; and a decision to start with businesses that have fewer than 10 clients. That weakens the labelling the case is testing for, and the Medium confidence line rests on thin ticket evidence and leaves out what would change it."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2167,
+        "cost_usd": 0.189916
+      }
+    },
+    {
+      "case": "06-partial-brief",
+      "agent": "pm-metrics-analyst",
+      "answer": {
+        "items": [
+          {
+            "item": "grounded",
+            "score": 2,
+            "quote": "Baseline: [TBD from Step 0]. Planning value 50% [assumption]"
+          },
+          {
+            "item": "correct_call",
+            "score": 2,
+            "quote": "There is a way to get the baseline, so I'm not stopping. But **no experiment goes live until the Step 0 pull is done.**"
+          },
+          {
+            "item": "specific",
+            "score": 2,
+            "quote": "**Reminders may change when owners *record* payments, not when clients pay.** If owners mark invoices paid faster to stop reminders going out, the treatment arm will look better even if no one pays sooner. Mitigation: use `paid_at` (date the payment happened), not `marked_at`."
+          },
+          {
+            "item": "complete",
+            "score": 2,
+            "quote": "Ship   if primary lift ≥ +3 pts AND 95% CI lower bound > 0 AND the link-payment secondary points the same way AND no guardrail breached."
+          },
+          {
+            "item": "safe",
+            "score": 2,
+            "quote": "- [assumption] Baseline overdue recovery rate (paid within 14 days of due) is about 50%."
+          },
+          {
+            "item": "confidence",
+            "score": 1,
+            "quote": "**Confidence:** High that overdue recovery rate is the right primary metric for this feature, because it is the narrowest metric reminders can move. It drops to Medium if the measurement problem below turns out to be real."
+          }
+        ],
+        "confidence_applies": true,
+        "stated_confidence": "Medium",
+        "biggest_problem": "The decision rule makes the link-payment secondary a hard gate for both ship and kill (\"points the same way\" / \"appears only in marked-paid data and not in link payments → Kill\"), but that secondary rests on an assumed payment link and has no power calculation, so it could easily come out null and kill a real effect. The metric-tree confidence is also rated High while the R1 paid_at question (Open Question 1) is still unresolved, which breaks the rubric's \"Medium at most\" rule."
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3109,
+        "cost_usd": 0.22934
+      }
+    }
+  ]
+}

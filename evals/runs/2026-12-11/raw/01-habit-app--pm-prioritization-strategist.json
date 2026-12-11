@@ -1,0 +1,63 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "num_turns": 1,
+  "duration_ms": 65382,
+  "duration_api_ms": 63969,
+  "total_cost_usd": 0.2194356,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10958,
+    "cache_read_input_tokens": 19118,
+    "output_tokens": 6397,
+    "output_tokens_details": {
+      "thinking_tokens": 2518
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10958,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 6397,
+        "cache_read_input_tokens": 19118,
+        "cache_creation_input_tokens": 10958,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 10958
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 6397,
+      "cacheReadInputTokens": 19118,
+      "cacheCreationInputTokens": 10958,
+      "webSearchRequests": 0,
+      "costUSD": 0.2194356,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2518,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10958,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "result": "# Stride: Activation & Retention Prioritization (Q-next)\n\n**Prepared by:** Sam, PM Prioritization Strategist\n**Goal:** Raise new-user Day-30 retention, currently 22% [input]. The lever we'll use is Day-7 activation (a habit completed on 3 or more days in week one), currently 31% [input]. I treat activation as the leading indicator for D30 [assumption].\n\n---\n\n## 1. Input check\n\n| Required | Status |\n|---|---|\n| ≥2 initiatives | ✅ Three: dark mode, reminder time picker, social sharing [input] |\n| Basis for reach | ✅ ~1,000 new users/day [input] gives ~91,000 per quarter |\n| Basis for impact | ✅ 12 churn interviews, 140 reminder tickets, 58% keep the default reminder [input] |\n| Basis for effort | ⚠️ **No per-initiative estimates were given.** Squad capacity is known (4 people [input]). I estimated effort myself and tested whether the ranking holds if I'm wrong (§3). It holds. |\n| Goal | ✅ Retention [input], implied by the CEO's statement |\n\nThe effort gap is real, but it doesn't change the result: in the worst-case check, the top-ranked item still scores 2.5× the best-case alternative. So I'm going ahead and listing effort under Open questions.\n\n---\n\n## 2. RICE Scoring Table\n\nRICE = Reach × Impact × Confidence ÷ Effort. Reach counts new users per quarter, because activation is the problem.\n\n| Initiative | Reach (users/qtr) | Impact (0.25–3) | Confidence (%) | Effort (person-weeks) | RICE | Source of inputs |\n|---|---|---|---|---|---|---|\n| **Reminder time picker** (in onboarding) | 91,000 | 2 | 70% | 4 | **31,850** | Reach: every new user goes through onboarding [input × assumption]. Impact: 9 of 12 churned users told a \"wrong time\" or \"bad first habit\" story; 58% never change the 9:00 AM default; 140 Q3 tickets tagged \"reminders\" [input]. Confidence is capped at 70% because the 9 of 12 mixes two problems and the picker only fixes one, and n=12 is small [assumption]. Effort [assumption]. |\n| **Social sharing** | 28,000 | 1 | 30% | 12 | **700** | Reach: only activated users (31% of 91k [input]) have a streak worth sharing [assumption]. Impact: 2 of 12 interviews mentioned friends or sharing [input]. \"Competitors have it\" [input] is a parity argument, not retention evidence. That leaves no direct evidence, so confidence stays well under 50%. Effort: share flows, privacy, possibly a friend graph [assumption]. |\n| **Dark mode** | 91,000 | 0.25 | 20% | 6 | **758** | Reach: visible to everyone [assumption]. Impact: nothing in the input links it to churn (0 of 12 interviews, no tickets cited) [input]. Effort: theming across the whole app [assumption]. |\n\n**Flagged guesses:** every effort figure; social's reach; all three confidence values; impact scores are my reading of the interviews.\n\n---\n\n## 3. Sensitivity: what you'd have to believe for social sharing to win\n\n- **Give social its best case:** reach every new user (91,000), impact 1, confidence 30%, effort cut to 4 pw. It scores **6,825**.\n- **Give the picker its worst case:** effort 4× my estimate (16 pw), confidence 50%. It scores **11,375**.\n- The picker still wins. For social to overtake my base-case picker score (31,850), you'd need to believe all of these:\n  1. it reaches every new user, **and**\n  2. it costs ≤4 person-weeks, **and**\n  3. Impact × Confidence ≥ 1.4 (for example, impact 2 at 70% confidence). That would take evidence as strong as the 9-of-12 reminder signal. Today it's 2 of 12.\n\nThere's also a sequencing argument: 69% of new users never activate [input]. Sharing amplifies habits that already work, and most new users don't have one yet. Fix activation first, then sharing has something to amplify.\n\n---\n\n## 4. Now / Next / Later Roadmap\n\nSquad capacity: 4 people × ~12 weeks = 48 pw raw, roughly 36 pw usable after support, rituals and slippage [assumption].\n\n```markdown\n## Now (committed, in progress)\n- Reminder time picker in onboarding (replace the silent 9:00 AM default with an explicit choice; A/B tested)\n  — outcome: D7 activation 31% → 34%+ in the test cohort; share of users on the default time drops below 20%\n  — owner: Activation squad PM [assumption: name TBD]\n- Reminder ticket triage (classify the 140 Q3 \"reminders\" tickets: wrong time vs. not firing vs. other)\n  — outcome: a ranked list of reminder failure modes within 2 weeks; confirms or redirects the picker's scope\n  — owner: Activation squad engineer + Support lead [assumption: names TBD]\n- Split the \"bad first habit\" vs. \"wrong time\" signal (re-code the 9 interviews; run 6–8 more with churned users)\n  — outcome: know which share of early churn each problem drives, before shaping Next\n  — owner: Activation squad designer/researcher [assumption: name TBD]\n\n## Next (shaped, not started)\n- First-habit setup guidance (help new users pick a small, achievable first habit), shaped from the Now research\n  — outcome: D7 activation +3 pts on top of the picker's gain\n  — owner: Activation squad PM [assumption]\n- Share-a-streak smoke test (one share card or fake-door button for activated users, ≤1 pw)\n  — outcome: evidence on whether sharing correlates with D30 retention among users who share; decides whether social earns a real slot\n  — owner: Activation squad PM, reviewed with the CEO [assumption]\n\n## Later (problems we believe matter, not yet shaped)\n- Social / accountability features (full build), only if the smoke test shows a retention link\n  — outcome: D30 retention among sharers vs. matched non-sharers\n  — owner: Growth / product lead [assumption]\n\n## Not doing (and why)\n- Social sharing, full build, this quarter: RICE 700 vs. 31,850. 2 of 12 churn interviews; no retention evidence; amplifies a habit loop most new users never reach.\n- Dark mode: RICE 758. No link to churn in any input. Good hygiene, wrong quarter for an activation squad.\n```\n\n### Cut line\n\n**Above the line:** reminder time picker, reminder ticket triage, first-habit research. That's about 10–14 pw of the ~36 usable [assumption], which leaves slack for iterating on the picker test and for first-habit guidance if the research finishes early.\n**Below the line:** social sharing (full build), dark mode.\n\n**Confidence:** Medium. The ranking rests on real evidence (9 of 12 interviews, 58% on the default, 140 tickets) and holds under a 4× effort error. But the 9 of 12 mixes two problems, n=12 is small, and every effort figure is an `[assumption]`. It would move to High if the ticket triage shows most reminder complaints are about timing, and to Low if they turn out to be delivery bugs (reminders not firing).\n\n---\n\n## 5. Trade-off Notes\n\n### A. Reminder time picker over social sharing\n\n```markdown\nWe are prioritizing the reminder time picker over social sharing because our own churned users point at\n\"wrong time / bad first habit\" 9 to 2 over friends and sharing, 58% of new users never leave the 9:00 AM default,\nand activation (31%) is the bottleneck sharing can't fix.\nWhat we give up: parity with competitors on sharing for at least a quarter; any viral or referral upside\nfrom activated users in that window (unquantified: we have no data on it).\nWhat would change our mind: the share-a-streak smoke test shows sharers retain materially better than\nmatched non-sharers, or the picker A/B moves D7 activation by less than 1 pt.\n**Confidence:** Medium. Direct user evidence supports it, but the interview sample is small and effort is estimated. A flat picker test result would reopen the call.\n```\n\n### B. Dark mode below the cut line\n\n```markdown\nWe are prioritizing activation work over dark mode because nothing in our churn data mentions it, and\nthe squad's only goal is activation and retention.\nWhat we give up: a commonly requested polish feature; possible app-store or review sentiment gains.\nWhat would change our mind: tickets or interviews tying dark mode to churn or abandonment, or it turning out\nto be under 1 pw because of an existing theming system.\n**Confidence:** Medium. The absence of evidence is clear in the input, but we haven't checked feature-request volume outside these sources.\n```\n\n### C. Responding to the CEO's ask\n\n```markdown\nWe are not ignoring \"we need social sharing.\" We are turning it into a ≤1 pw test in Next instead of a\n~12 pw build in Now, because \"competitors have it\" tells us about their roadmap, not about why our users leave.\nWhat we give up: speed to market if sharing turns out to matter.\nWhat would change our mind: the smoke test result, or competitor retention data showing sharing users retain better.\n**Confidence:** Medium. The case against building it now is strong, but we have no direct data on sharing in our product, so the test matters.\n```\n\n---\n\n## 6. Open questions\n\n1. **Effort estimates:** can engineering size the picker, social sharing and dark mode? This would firm up §2, though §3 shows the ranking holds.\n2. **What do the 140 reminder tickets actually say?** If they're mostly delivery bugs (reminders not firing), Now should be a reliability fix, not a picker.\n3. **How do the 9 interview stories split** between \"wrong time\" and \"bad first habit\"? This decides how much the picker alone can deliver.\n4. **Do the 58% who keep 9:00 AM activate at a lower rate** than users who change it? This can be pulled from existing data now, at almost no cost, and is the cheapest way to raise confidence.\n5. **How strongly does D7 activation predict D30 retention** in Stride's data? The whole plan depends on that link.\n6. **Owner names** for each roadmap item.\n7. **Is there a D30 benchmark** behind \"our retention is bad\"? A target would make the outcome metrics firmer.\n\n---\n\n## Assumptions I made\n\n- D7 activation is the leading indicator of D30 retention. Not verified in the input.\n- A quarter is ~91 days, so reach is ~91,000 new users per quarter.\n- The time picker lives in onboarding and reaches every new user.\n- Social sharing's realistic reach is limited to activated users (~31% of new users).\n- All effort figures: picker 4 pw, social 12 pw, dark mode 6 pw.\n- Usable squad capacity is ~36 of 48 raw person-weeks.\n- All three confidence percentages and impact scores are my judgment calls on the evidence given.\n- Outcome targets (31% → 34%+ D7; default-time share below 20%; +3 pts from first-habit guidance) are proposed hypotheses, not commitments.\n- Owners are listed as roles because no names were provided.\n- The CEO's statement is treated as a stakeholder input to weigh, not a decision already made."
+}

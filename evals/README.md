@@ -28,6 +28,8 @@ Every "must never" check also carries a tiny planted bad answer (`"example"` in 
 
 Every scored run is in [`results.md`](results.md), newest first, with the raw records in [`history.jsonl`](history.jsonl).
 
+[11 December 2026](runs/2026-12-11), the first judged run: pattern checks **16 of 19**, judge **17 of 19**. Both judge failures were agents replying `INSUFFICIENT INPUT:` to a brief that had enough in it, which the word checks can't see.
+
 [29 November 2026](runs/2026-11-29): 16 live runs. **10 of 16** passed first time, **15 of 16** after fixing five checks that were too literal, and the one real miss (the Skeptic padding a solid plan) was fixed and then passed **5 of 5** re-runs. The write-up shows what failed and why.
 
 ## Running it
