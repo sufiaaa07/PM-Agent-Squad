@@ -55,6 +55,15 @@ python3 evals/check.py --outputs runs/2026-11-29
 
 A pattern check passes if the answer contains "guardrail". It can't tell whether the guardrail makes sense. So `judge.py` also sends each answer to a fixed model with the [scoring prompt](judge-prompt.md), and saves what it says.
 
+No API key? If you use Claude Code, this runs the agents and the judge on your Claude Code login:
+
+```bash
+python3 evals/run-agents.py --out evals/runs/2026-12-11
+python3 evals/judge.py --outputs evals/runs/2026-12-11 --via claude-code
+```
+
+With an API key instead:
+
 ```bash
 pip install anthropic
 ant auth login            # or: export ANTHROPIC_API_KEY=...

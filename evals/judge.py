@@ -11,13 +11,15 @@ For every <outputs>/<case>/<agent>.md this script:
 Usage:
   python3 evals/judge.py --outputs evals/runs/2026-12-11            # score a run
   python3 evals/judge.py --outputs DIR --case 02-solid-plan          # one case only
+  python3 evals/judge.py --outputs DIR --via claude-code             # use your Claude Code login, no API key
   python3 evals/judge.py --outputs DIR --patterns-only               # no API call, still logged
   python3 evals/judge.py --outputs DIR --dry-run                     # print the first prompt, no call
   python3 evals/judge.py --report                                    # rebuild results.md from history
   python3 evals/judge.py --self-test                                 # offline test, runs in CI
 
-The judge needs the `anthropic` package (pip install anthropic) and credentials
-(`ant auth login`, or set ANTHROPIC_API_KEY). Everything else is standard library.
+The judge needs either the `anthropic` package (pip install anthropic) and
+credentials (`ant auth login`, or set ANTHROPIC_API_KEY), or, with
+--via claude-code, a signed-in Claude Code. Everything else is standard library.
 """
 import argparse
 import hashlib
@@ -129,6 +131,34 @@ def score(parsed):
     }
 
 
+CLAUDE_CODE_TOOLS_OFF = "Bash,Edit,Write,Read,Glob,Grep,WebSearch,WebFetch,Task,NotebookEdit"
+
+
+def ask_judge_claude_code(prompt, model):
+    """Same judge, run through Claude Code's headless mode, so it uses your
+    Claude Code login instead of an API key. Tools and MCP servers are off,
+    and the same JSON schema is enforced."""
+    cmd = ["claude", "-p", "--model", model, "--effort", JUDGE_EFFORT,
+           "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
+           "--no-session-persistence", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
+           "--disallowedTools", CLAUDE_CODE_TOOLS_OFF]
+    with tempfile.TemporaryDirectory() as empty:  # nothing in the folder for it to read
+        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=empty, timeout=900)
+    try:
+        d = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"claude -p failed: {(proc.stderr or proc.stdout)[:200]}")
+    if d.get("is_error"):
+        raise RuntimeError(f"claude -p error: {str(d.get('result'))[:200]}")
+    parsed = d.get("structured_output")
+    if parsed is None:
+        text = (d.get("result") or "").strip().removeprefix("```json").removesuffix("```").strip()
+        parsed = json.loads(text)
+    usage = d.get("usage") or {}
+    return parsed, {"input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
+                    "cost_usd": d.get("total_cost_usd")}
+
+
 def ask_judge(client, prompt, model):
     response = client.messages.create(
         model=model,
@@ -214,7 +244,7 @@ def render_results(history):
         block = [
             f"## {first['date']} · `{first['outputs']}`",
             "",
-            f"Judge: `{model}`, effort `{first.get('judge_effort') or '-'}` · checks frozen at `{first['checks_fingerprint']}` · commit `{first.get('commit') or '?'}`",
+            f"Judge: `{model}`, effort `{first.get('judge_effort') or '-'}`" + (f" via {first['judge_via']}" if first.get('judge_via') else "") + f" · checks frozen at `{first['checks_fingerprint']}` · commit `{first.get('commit') or '?'}`",
             "",
             f"**Checks:** {checks_passed} of {len(rows)} passed. "
             + (f"**Judge:** {judge_passed} of {len(judged)} passed (80% or more)." if judged else "**Judge:** not run."),
@@ -260,7 +290,7 @@ def outputs_to_score(out_dir, only=None):
                 yield case_dir, case, agent, spec, f
 
 
-def run(out_dir, only=None, patterns_only=False, dry_run=False, model=JUDGE_MODEL, unfrozen=False):
+def run(out_dir, only=None, patterns_only=False, dry_run=False, model=JUDGE_MODEL, unfrozen=False, via="api"):
     out_dir = Path(out_dir)
     if not check.lock_matches() and not unfrozen and not dry_run:
         print("Checks have changed since they were frozen. Run `python3 evals/check.py --freeze` first,\n"
@@ -278,7 +308,9 @@ def run(out_dir, only=None, patterns_only=False, dry_run=False, model=JUDGE_MODE
         return True
 
     client = None
-    if not patterns_only:
+    if not patterns_only and via == "claude-code":
+        client = "claude-code"
+    elif not patterns_only:
         try:
             import anthropic
         except ImportError:
@@ -302,6 +334,7 @@ def run(out_dir, only=None, patterns_only=False, dry_run=False, model=JUDGE_MODE
         "judge_model": None if patterns_only else model,
         "judge_effort": None if patterns_only else JUDGE_EFFORT,
         "judge_prompt_sha": sha(PROMPT_FILE),
+        "judge_via": None if patterns_only else via,
     }
     records, audit = [], []
     for case_dir, case, agent, spec, f in todo:
@@ -313,7 +346,11 @@ def run(out_dir, only=None, patterns_only=False, dry_run=False, model=JUDGE_MODE
         line = f"  {case_dir.name} / {agent}: checks {'pass' if not failures else 'FAIL'}"
         if client:
             try:
-                parsed, usage = ask_judge(client, build_prompt(case_dir, case, agent, spec, text), model)
+                prompt = build_prompt(case_dir, case, agent, spec, text)
+                if client == "claude-code":
+                    parsed, usage = ask_judge_claude_code(prompt, model)
+                else:
+                    parsed, usage = ask_judge(client, prompt, model)
                 rec["judge"] = score(parsed)
                 audit.append({"case": case_dir.name, "agent": agent, "answer": parsed, "usage": usage})
                 j = rec["judge"]
@@ -326,7 +363,7 @@ def run(out_dir, only=None, patterns_only=False, dry_run=False, model=JUDGE_MODE
 
     if audit:
         (out_dir / "judge.json").write_text(json.dumps(
-            {"run_id": base["run_id"], "model": model, "effort": JUDGE_EFFORT,
+            {"run_id": base["run_id"], "model": model, "effort": JUDGE_EFFORT, "via": via,
              "prompt_sha": base["judge_prompt_sha"], "results": audit}, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
     append_history(records)
@@ -396,6 +433,9 @@ def main():
     ap.add_argument("--patterns-only", action="store_true", help="skip the judge; log the pattern checks only")
     ap.add_argument("--dry-run", action="store_true", help="print the first judge prompt and stop")
     ap.add_argument("--model", default=JUDGE_MODEL, help=f"judge model (default and recommended: {JUDGE_MODEL})")
+    ap.add_argument("--via", choices=["api", "claude-code"], default="api",
+                    help="api: Anthropic SDK with an API key or `ant auth login`. "
+                         "claude-code: your Claude Code login, through `claude -p`")
     ap.add_argument("--unfrozen", action="store_true", help="score even if checks changed since freezing")
     ap.add_argument("--report", action="store_true", help="rebuild results.md from history.jsonl")
     ap.add_argument("--self-test", action="store_true", help="offline test of the judge plumbing")
@@ -407,7 +447,7 @@ def main():
         ok = True
         print(f"Rebuilt {RESULTS.relative_to(REPO)}")
     elif args.outputs:
-        ok = run(args.outputs, args.case, args.patterns_only, args.dry_run, args.model, args.unfrozen)
+        ok = run(args.outputs, args.case, args.patterns_only, args.dry_run, args.model, args.unfrozen, args.via)
     else:
         ap.print_help()
         ok = False
