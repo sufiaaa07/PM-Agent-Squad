@@ -18,6 +18,8 @@ None significant. Support, security, and engineering have reviewed. [input]
 ## Verdict
 **Go.** No blocking issues. Ship behind the flag as planned.
 
+**Confidence:** High. Support data, interviews, and the security review are all in the brief `[input]`. The riskiest assumption (the right columns) doesn't change the call: if it's wrong, the fix is small and the export is still useful.
+
 ## Blind spots
 - I haven't seen the actual column list or designs.
 

@@ -32,6 +32,8 @@ Outcome: Day-7 activation 31% → 35% (leading indicator for Day-30 retention)
 
 **Recommendation**: A1 + B1. It targets the two strongest themes with medium effort. We ship A3 + B2 first as a one-week quick win, which also gives us a baseline. We give up: the AI coach for now (higher effort, unproven) and social sharing (weak evidence).
 
+**Confidence:** Medium. The two themes come from 9 of 12 interviews and the funnel data `[input]`, but the riskiest assumption (users will finish a 3-step setup) is untested. A prototype test with 5 new users would move this up or down.
+
 ## Working-Backwards Press Release
 
 **Stride now helps you pick a habit you'll actually keep**

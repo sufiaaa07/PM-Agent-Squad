@@ -21,6 +21,8 @@
 
 **Recommendation:** Guided First Habit, plus a one-week fake-door test for sharing, because it targets the reason 9 of 12 churned users gave for leaving.
 
+**Confidence:** Medium. The reason people leave is well supported (9 of 12 churned users), but the size of the lift is an estimate until the experiment runs.
+
 | Option | Pros | Cons | Cost | Reversible? |
 |---|---|---|---|---|
 | Guided First Habit + fake door | Addresses top churn reasons; measurable in 2 weeks; tests sharing demand cheaply | Competitors keep a visible feature for one more quarter | 5 person-weeks | Yes |

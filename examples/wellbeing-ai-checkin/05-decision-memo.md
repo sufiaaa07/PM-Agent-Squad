@@ -6,6 +6,8 @@
 
 **Recommendation:** Yes, in a revised form. Ship a shorter booking flow first, then an AI check-in that hands people to a coach when they show they're ready, not after a fixed 5 messages, with a safety layer tested before any user sees it.
 
+**Confidence:** Medium. The booking gap and the crisis risk are clear from the data and the reviews, but whether an AI check-in makes people more ready to talk to a coach is untested. A moderated test with 8 users this week would move this.
+
 | Option | Pros | Cons | Cost | Reversible? |
 |---|---|---|---|---|
 | **Revised check-in + shorter booking flow** (recommended) | Keeps the growth goal; designed for trust; measurable | 4 weeks longer than proposed | 10 person-weeks | Yes (flag + holdout) |

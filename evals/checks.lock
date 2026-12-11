@@ -2,4 +2,4 @@
 # Written by `python3 evals/check.py --freeze` BEFORE a live run.
 # If a check changes after a run, re-freeze in its own commit and say why
 # in that run's notes, and report the re-scored result separately.
-sha256: cfa88b53ac9139f8f3dd3aafd56457aaadbb6d300d8cac9e87b44f9525679347
+sha256: 7545ee291cd631988b0541d9c2b4f61001ffa6fa134b50fae5929d13b6429889

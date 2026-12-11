@@ -21,6 +21,8 @@
 
 **Verdict: double down (ship to all new users).** The rule says ship: +3.4 is above +3, the interval excludes zero, and both guardrails held.
 
+**Confidence:** High. It's a measured result against a rule set before launch, and the 10% holdout is still running. The rise in onboarding tickets is the one thing that could change it: if they show people are confused, we iterate on the flow before going further.
+
 Said plainly: we **missed the PRD target** of 35% by 0.4 pts. The decision rule is met, the target isn't. Both are true, and the leadership update should say both.
 
 Setup completion was 88% against a target of ≥ 85% `[input]`.
