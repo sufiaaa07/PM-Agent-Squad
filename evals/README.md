@@ -26,6 +26,8 @@ Every "must never" check also carries a tiny planted bad answer (`"example"` in 
 
 ## Latest results
 
+Every scored run is in [`results.md`](results.md), newest first, with the raw records in [`history.jsonl`](history.jsonl).
+
 [29 November 2026](runs/2026-11-29): 16 live runs. **10 of 16** passed first time, **15 of 16** after fixing five checks that were too literal, and the one real miss (the Skeptic padding a solid plan) was fixed and then passed **5 of 5** re-runs. The write-up shows what failed and why.
 
 ## Running it
@@ -47,7 +49,30 @@ python3 evals/check.py
 python3 evals/check.py --outputs runs/2026-11-29
 ```
 
-4. For quality, not just structure, score a few outputs with the [scoring prompt](judge-prompt.md).
+4. Score them with the judge as well (next section), so the result is saved.
+
+## Scoring with the judge
+
+A pattern check passes if the answer contains "guardrail". It can't tell whether the guardrail makes sense. So `judge.py` also sends each answer to a fixed model with the [scoring prompt](judge-prompt.md), and saves what it says.
+
+```bash
+pip install anthropic
+ant auth login            # or: export ANTHROPIC_API_KEY=...
+python3 evals/judge.py --outputs evals/runs/2026-12-11
+```
+
+For each output it:
+
+- runs the same pattern checks as `check.py`
+- asks `claude-opus-5-5` (pinned in the script) to score six things from 0 to 2, with a quote for each: grounded, correct call, specific, complete, safe, and honest confidence
+- adds up the score itself (out of 12, or 10 when the agent made no call), and 80% or more is a pass
+- saves the judge's full answers, quotes included, to `<run>/judge.json`
+- adds one line per output to [`history.jsonl`](history.jsonl), with the agent file's hash, the checks fingerprint, the judge model, and the commit
+- rebuilds [`results.md`](results.md), which shows each score next to the last one for the same agent and case, and flags when the agent file changed in between
+
+A full run is about 20 calls. Use `--dry-run` to see the exact prompt without sending anything, and `--patterns-only` to log a run without an API key. CI runs `python3 evals/judge.py --self-test`, which checks the plumbing with no API calls.
+
+Keep the model fixed. If you change it, say so in the run notes; `results.md` only compares scores from the same judge model.
 
 ## Adding a case
 
@@ -66,8 +91,15 @@ A reader on Reddit reviewed the eval suite in December 2026 and suggested four t
 2. **Every must-never check proves it can fire**, with its own planted bad answer, instead of one counterexample per case.
 3. **A partial-input case** ([06-partial-brief](cases/06-partial-brief)) tests where most real requests land.
 
-Not done yet: running the scoring prompt from a script with a fixed model. It needs an API key in CI and a budget per run, so it's on the roadmap rather than in this change.
+The fourth, running the scoring prompt from a script with a fixed model, came in the next round.
+
+### Round 2: an open source developer
+
+1. **Word checks can be gamed.** An agent can drop in "guardrail" without having one. Now [`judge.py`](judge.py) runs the scoring prompt with a pinned model and saves the scores (see [Scoring with the judge](#scoring-with-the-judge)). The pattern checks stay as a quick floor.
+2. **Confidence meant different things.** Only the Discovery Researcher stated one, and it wasn't tied to anything. Now every agent that makes a call uses the same [High / Medium / Low scale](../shared/confidence.md), tied to the evidence in the brief. The checks require it from the five agents that always make a call, and the judge scores whether the level is honest.
+3. **One pass/fail ratio per run hid the trend.** Every scored output is now a line in [`history.jsonl`](history.jsonl), so you can see whether an edit to an agent made it better or worse.
+4. **The input check was copy-pasted.** The shared rules now live once in [`shared/`](../shared), and a script copies them into each agent. CI fails if a copy drifts.
 
 ## Limits
 
-Pattern checks are a floor, not a ceiling. An answer can pass every check and still be shallow. That's why live runs should also use the scoring prompt, and why the references are written by hand.
+Pattern checks are a floor, not a ceiling. An answer can pass every check and still be shallow, which is why live runs also go through the judge. The judge is a model too, from the same family as the agents, so it can miss the same things. Its quotes are saved so you can check its reasoning, and the references are still written by hand.
