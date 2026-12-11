@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lint agent files
+      - name: Lint agent files (and check shared rules are in sync)
         run: ./scripts/lint.sh
       - name: Eval self-test (references pass, counterexamples fail, every check can fire, checks frozen)
         run: python3 evals/check.py
+      - name: Judge self-test (prompt builds, scores add up, history renders; no API calls)
+        run: python3 evals/judge.py --self-test
