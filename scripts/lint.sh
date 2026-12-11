@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FIELDS=(name title description color emoji vibe tools squad_role)
-SECTIONS=("Identity" "Core Mission" "Critical Rules" "Input Check" "Deliverables" "Workflow" "Success Metrics")
+SECTIONS=("Identity" "Core Mission" "Critical Rules" "Input Check" "Confidence" "Deliverables" "Workflow" "Success Metrics")
 errors=0
 for f in "$ROOT"/agents/*.md; do
   rel="${f#$ROOT/}"
@@ -25,5 +25,6 @@ for f in "$ROOT"/agents/*.md; do
     grep -qE "^## .*$s" "$f" || { echo "ERROR $rel: missing section '$s'"; errors=$((errors + 1)); }
   done
 done
+python3 "$ROOT/scripts/sync-shared.py" --check || errors=$((errors + 1))
 if [ "$errors" -gt 0 ]; then echo "❌ $errors problem(s) found"; exit 1; fi
 echo "✅ All agents pass lint"
