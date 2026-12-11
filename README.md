@@ -57,7 +57,7 @@ The [first example](examples/habit-app-onboarding) runs the full squad on a fict
 
 ## ✅ How we know it works
 
-The agents are tested against [fixed test cases](evals). Each case is a brief with a known good answer, and lists what each agent's answer must and must never contain. They include a solid plan where the right answer is "nothing serious to fix", a one-line brief where agents must say what's missing instead of making things up, and a partial brief where they must fill the gaps as labelled assumptions. CI checks that every reference answer passes, every deliberately bad answer is caught, and every "must never" check can actually fire. Checks are frozen before a live run, so they can't be bent to fit the answers. **Latest live run ([29 Nov 2026](evals/runs/2026-11-29)):** 10 of 16 passed first time, 15 of 16 after fixing over-strict checks, and the one real miss was fixed and passed 5 of 5 re-runs. You can run the same checks on your own agent outputs:
+The agents are tested against [fixed test cases](evals). Each case is a brief with a known good answer, and lists what each agent's answer must and must never contain. They include a solid plan where the right answer is "nothing serious to fix", a one-line brief where agents must say what's missing instead of making things up, and a partial brief where they must fill the gaps as labelled assumptions. CI checks that every reference answer passes, every deliberately bad answer is caught, and every "must never" check can actually fire. Checks are frozen before a live run, so they can't be bent to fit the answers. Because an agent could pass a word check without doing the thing, a [judge script](evals#scoring-with-the-judge) also has a fixed model grade each answer, and every score is kept so you can see whether a change to an agent helped. **Latest live run ([29 Nov 2026](evals/runs/2026-11-29)):** 10 of 16 passed first time, 15 of 16 after fixing over-strict checks, and the one real miss was fixed and passed 5 of 5 re-runs. You can run the same checks on your own agent outputs:
 
 ```bash
 python3 evals/check.py --outputs runs/2026-11-29
@@ -107,6 +107,7 @@ Not every comment changes the project, but these did:
 | It only checks file format, not answer quality. Names and tool access don't fit Claude Code. | An outside review of v1 | Claude Code names, limited tools per agent, fuller workflows, a second worked example, and the [eval suite](evals) |
 | Most of the work happens after the merge: docs, release notes, telling the customers who asked. | A LinkedIn comment | The 🔁 [Post-Launch Lead](agents/pm-post-launch-lead.md) and an after-the-merge test case |
 | Freeze checks before a run, prove every check can fail, and test the messy middle between a full and a one-line brief. | A Reddit comment on the evals | [Frozen checks, a planted bad answer per check, and a partial-brief case](evals#what-changed-after-feedback) |
+| Word checks can be gamed, confidence means something different per agent, there's no record over time, and the input rules are copy-pasted. | An open source developer | [A judge run with a fixed model, one confidence scale for the squad, a score history, and shared rules in one place](evals#round-2-an-open-source-developer) |
 
 I wrote about this in [I Stopped Building in Private. Strangers on Reddit Made My Project Better.](https://medium.com/@sufiaaa07/i-stopped-building-in-private-strangers-on-reddit-made-my-project-better-6eedcd3a470b)
 
@@ -124,7 +125,7 @@ Be honest with yourself about what this squad can't do:
 - **It can't replace talking to users.** The Discovery Researcher can plan interviews and synthesize notes. It can't run them.
 - **Numbers are only as good as the inputs.** RICE scores and sample sizes are correct for the inputs given; if the baseline or traffic is wrong, so is the answer.
 - **It isn't a clinician, lawyer, or security reviewer.** The Trust & Care Designer flags where an expert is needed. It doesn't replace one.
-- **The tests check structure more than quality.** Pattern checks catch missing pieces and bad calls on the fixed cases; judging whether an answer is genuinely insightful still needs a human or the [scoring prompt](evals/judge-prompt.md).
+- **The judge is a model too.** Pattern checks catch missing pieces; the [judge](evals/judge-prompt.md) grades quality, but it's the same model family that runs the agents, so it can share their blind spots. Read the quotes it gives, not just the number.
 - **It's new.** The cases cover a handful of scenarios. More cases (and more real-world use) will find gaps.
 
 ## 🤝 Contributing
