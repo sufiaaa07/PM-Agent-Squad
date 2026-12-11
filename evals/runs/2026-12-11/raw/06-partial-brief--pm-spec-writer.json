@@ -1,0 +1,63 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "num_turns": 1,
+  "duration_ms": 52232,
+  "duration_api_ms": 48917,
+  "total_cost_usd": 0.193591,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11002,
+    "cache_read_input_tokens": 19135,
+    "output_tokens": 5087,
+    "output_tokens_details": {
+      "thinking_tokens": 1367
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11002,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 5087,
+        "cache_read_input_tokens": 19135,
+        "cache_creation_input_tokens": 11002,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11002
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 5087,
+      "cacheReadInputTokens": 19135,
+      "cacheCreationInputTokens": 11002,
+      "webSearchRequests": 0,
+      "costUSD": 0.193591,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1367,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11002,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "result": "# PRD: Overdue Invoice Reminders (v1)\n**Status:** Draft  **Owner:** Maya (PM)  **Updated:** 2026-12-11\n\n---\n\n## Problem\nLedgerly customers say their clients pay them late [input]. Today, owners chase late payers by hand, usually on WhatsApp or by phone [input]. Last quarter, 41 support tickets asked for reminders, mostly from businesses with fewer than 10 clients [input]. We don't yet know how many invoices are paid late, or how late [input], so we can't yet say how big the problem is.\n\n*Problem Brief:* none was provided. This PRD uses the head of product's request and the facts in the brief. *Link TBD (Maya, 2026-12-18).*\n\n**Who it's for:** small-business owners on Ledgerly, starting with businesses that have fewer than 10 clients [input].\n\n---\n\n## Outcome & Metrics\n\n| Metric | Baseline | Target | Window |\n|---|---|---|---|\n| **Primary:** median days from due date to payment, for overdue invoices at reminder-enabled businesses | TBD. Not yet pulled from the warehouse [input] | 25% fewer days than the control group [assumption] | 6 weeks after a business turns reminders on |\n| Share of invoices still unpaid 14 days after the due date | TBD [input] | 20% lower than the control group [assumption] | Same |\n| Share of eligible businesses that turn reminders on in the beta | n/a (new) | ≥ 40% [assumption] | First 4 weeks |\n\n**Confidence:** Low. The targets are guesses with no baseline behind them. Once the late-payment rate is pulled, they get reset against real numbers.\n\n**Guardrail metrics (must not get worse):**\n- Email spam-complaint rate stays below 0.1%, and the bounce rate on reminder sends stays below 2% [assumption]. Ledgerly's own invoice delivery shares this sending reputation.\n- Under 5% of beta businesses turn reminders off within 30 days [assumption].\n- Reminders sent for invoices that were already paid: under 1% of sends [assumption].\n- No rise in support tickets that mention \"reminder\" after the beta starts, except setup questions.\n\n---\n\n## Non-Goals\n- **No SMS or WhatsApp reminders in v1.** Owners chase on WhatsApp today [input], but v1 tests whether *any* automatic nudge works. Email is the cheapest way to test that.\n- **No late fees, interest, or penalty wording.**\n- **No custom schedules or a template editor.** v1 uses one fixed schedule and one template with a few editable fields.\n- **No reminders before the due date.** v1 covers only invoices that are already overdue.\n- **No collections or dispute handling.** We don't escalate, and we don't send to third parties.\n- **No change to how payments are recorded or reconciled.**\n\n---\n\n## Users & Stories\n\n**Story 1: Turn it on**\n**As an** owner with a few clients, **I want** to switch on automatic reminders once **so that** I stop chasing late payers by hand.\n- Given reminders are off, when I turn them on in Settings, then every open invoice that becomes overdue from that point gets the schedule, and I see a preview of the email.\n- Edge: given invoices that were *already* overdue when I turned reminders on, when the feature activates, then none of them are reminded automatically. I see a list of them and can choose \"Remind now\" for each one.\n\n**Story 2: Reminder is sent**\n**As an** owner, **I want** my client to get a polite reminder that comes clearly from my business **so that** they pay without it hurting our relationship.\n- Given an unpaid invoice that is 3 days past due [assumption], when the daily job runs, then the client gets an email with the business name as the sender, the owner's address as Reply-To, the invoice amount, the due date and a pay link.\n- Given it is still unpaid 7 days later (day 10 past due) [assumption], when the job runs, then a second and final reminder is sent. v1 sends at most 2 reminders per invoice.\n- Edge: given the invoice was marked paid, voided or deleted before the send time, when the job runs, then no email is sent.\n- Edge: given the client's email bounced before, or the client has no email, when the job runs, then nothing is sent and the owner sees \"Reminder couldn't be sent\" on the invoice.\n\n**Story 3: Stay in control**\n**As an** owner, **I want** to see and stop a reminder before it goes out **so that** a client I've already sorted things with doesn't get chased.\n- Given a reminder is due tomorrow, when I open Ledgerly or check my email, then I see a notice with \"Skip\", \"Mark as paid\" and \"Pause reminders for this client\".\n- Edge: given I pressed \"Mark as paid\" in the notice, when the send time comes, then no reminder goes out and the invoice status updates.\n- Edge: given the due date changes after a reminder was scheduled, when the job runs, then the schedule is recalculated from the new due date.\n\n**Story 4: Client opts out**\n**As a** client who receives the reminder, **I want** to stop getting these emails **so that** I'm not spammed.\n- Given I click \"Stop reminders\" in the email, when the click is recorded, then that business sends me no more reminders, and the owner is told.\n\n---\n\n## Solution (v1)\n\n**This v1 tests the riskiest assumption: that an automatic email reminder makes clients pay meaningfully sooner without damaging the owner's client relationships.**\n\n**Confidence:** Medium. The ticket demand [input] supports building reminders. But whether clients actually pay faster, and whether owners accept automated sends, are untested assumptions.\n\n**Flow:**\n1. **Opt-in toggle** in Settings, off by default, plus a preview of the email.\n2. **Fixed schedule:** reminders at 3 and 10 days past due [assumption]. A job runs once a day in the business's time zone.\n3. **One template** with the business name, amount, due date, pay link and an optional one-line personal note set by the owner.\n4. **Sent \"from the business\"**: the display name is the business, Reply-To is the owner, and the footer says \"Sent via Ledgerly\". This is a proposal. See the open question on sender identity.\n5. **Notice the day before each send** (in-app + email) with Skip / Mark as paid / Pause client. This is the middle ground between \"approve every reminder\" and \"fully automatic\". See the open question on approval.\n6. **Activity log on the invoice:** \"Reminder 1 sent 14 Dec\" / \"Skipped by owner\".\n7. **Instrumentation:** send, skip, bounce, opt-out and pay-link clicks, plus payment date per invoice.\n\n**Rollout:** a beta with about 200 businesses that have fewer than 10 clients [assumption]. Start dates are staggered at random, so businesses that haven't started yet act as the control group. That way no opted-in owner has reminders withheld.\n\nDesigns: *TBD (Design, 2026-12-23).*\n\n---\n\n## Out of v1 (later)\n- SMS / WhatsApp reminders\n- Custom schedules, more than 2 reminders, a template editor\n- Friendly reminders before the due date\n- Per-client settings beyond pause\n- Late fees and stronger wording for later reminders\n- Reporting dashboard (\"days to paid\" trend for the owner)\n- Rollout to all ~2,000 businesses [input]\n\n---\n\n## Risks & Dependencies\n\n| Risk / dependency | Owner | Mitigation |\n|---|---|---|\n| Owners get paid offline and don't mark the invoice paid, so clients who already paid get chased | Maya | Notice the day before with \"Mark as paid\"; track the guardrail; cap at 2 reminders |\n| Clients ignore email because the owner's real channel is WhatsApp [input] | Maya | Measure pay-link clicks and days-to-paid; if the effect is weak, test a WhatsApp/SMS channel next |\n| Reminder volume hurts deliverability for invoice emails | Eng lead (TBD) | Separate sending stream or subdomain; watch bounce and complaint rates; send daily in batches |\n| Late-payment baseline doesn't exist yet [input] | Metrics Analyst | Pull it before the beta starts. This blocks setting targets |\n| Payment status in the app lags behind the warehouse | Eng lead (TBD) | Check paid status at send time against the production database, not the warehouse |\n\n---\n\n## Open Questions\n\n| Question | Owner | Due |\n|---|---|---|\n| What share of the ~12,000 weekly invoices [input] are paid late, and what is the spread of days late? | Metrics Analyst | 2026-12-18 |\n| What counts as \"late\": 1+ day, or 7+ days past due? | Metrics Analyst + Maya | 2026-12-18 |\n| Do clients see the reminder as coming from the business or from Ledgerly? Is \"via Ledgerly\" acceptable to owners? [input: unknown] | Design / UX research | 2027-01-08 |\n| Do owners want to approve each reminder, auto-send, or auto-send with a notice the day before (the v1 proposal)? [input: unknown] | UX research (5–8 owner calls from the 41 tickets) | 2027-01-08 |\n| Is staggered rollout enough of a control, or do we need an invoice-level holdout? | Metrics Analyst | 2026-12-22 |\n| Do we need a separate sending domain or subdomain for reminders? | Eng lead (TBD) | 2026-12-22 |\n| Are any legal or consent requirements triggered by emailing a business's clients on its behalf (CAN-SPAM, GDPR, etc.)? | Legal (TBD) | 2027-01-08 |\n\n**Next steps:** send to the PM Metrics Analyst to confirm metrics and instrumentation, then to the PM Pre-Mortem Skeptic for a stress test before review.\n\n---\n\n## Assumptions I made\n- The reminder schedule of 3 and 10 days past due, with at most 2 reminders, is a guess, not research.\n- The metric targets (25% fewer days, 20% fewer invoices unpaid at 14 days, 40% opt-in) are guesses until a baseline exists.\n- The guardrail thresholds (0.1% spam complaints, 2% bounce, 5% turn-off, 1% already-paid sends) are typical industry figures, not measured from Ledgerly's data.\n- A beta of about 200 businesses with fewer than 10 clients gives enough signal. This needs a power check from the Metrics Analyst.\n- Clients have an email address on the invoice, and Ledgerly already sends invoice emails, so the sending setup exists.\n- Ledgerly invoices have a pay link, or can include one.\n- The notice the day before is a reasonable middle ground between approval and automatic sending until research answers the question.\n- Engineering and Legal owners aren't named in the brief, so they're marked TBD.\n- No Problem Brief or press release from the Problem Framer was provided. This PRD works from the head of product's request."
+}

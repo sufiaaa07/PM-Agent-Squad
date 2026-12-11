@@ -1,0 +1,63 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "num_turns": 1,
+  "duration_ms": 23601,
+  "duration_api_ms": 20692,
+  "total_cost_usd": 0.1449752,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 12717,
+    "cache_read_input_tokens": 17356,
+    "output_tokens": 1988,
+    "output_tokens_details": {
+      "thinking_tokens": 581
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12717,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1988,
+        "cache_read_input_tokens": 17356,
+        "cache_creation_input_tokens": 12717,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 12717
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1988,
+      "cacheReadInputTokens": 17356,
+      "cacheCreationInputTokens": 12717,
+      "webSearchRequests": 0,
+      "costUSD": 0.1449752,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 581,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12717,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "result": "INSUFFICIENT INPUT: I can't make a roadmap or RICE call from this brief yet. It describes one initiative, and its reach, impact and effort aren't backed by anything I can score.\n\n## What's missing and why it matters\n\n| # | Missing | Why it matters |\n|---|---|---|\n| 1 | **At least one more initiative to compare against.** \"Do nothing\" counts, and so do alternatives aimed at the same goal, such as a cheaper first session, simpler booking, or coach-matching. | Prioritising means choosing between options. With one item there's no ranking, no trade-off and no cut line. |\n| 2 | **Reach.** How many users open the app, or see the home screen, each quarter. | The brief gives a 6% booking rate `[input]` but not the number of users it applies to. RICE needs users per quarter. |\n| 3 | **Evidence for impact.** User research, a pilot, competitor results, or data showing that people who engage before booking actually book more. | The brief's support is \"we think conversation builds trust\" `[input]` and \"competitors have launched AI chat\" `[input]`. A competitor launching it shows they did it, not that it worked. Without evidence I'd cap confidence at 50%, and the jump from 6% to 10% `[input]` couldn't be tested. |\n| 4 | **Effort in person-weeks, across every function.** | \"6 weeks of engineering\" `[input]` doesn't say how many engineers. It also leaves out design, clinical or safety review, legal and privacy review, and ongoing LLM API cost. |\n| 5 | **An owner for the outcome.** | Every roadmap item needs one. The growth lead wrote the brief `[input]`, but it doesn't say who owns the 30-day booking rate. |\n\nThe goal itself is clear: raise the 30-day booking rate from 6% to 10% `[input]`.\n\n## Fix these in the brief before it comes back\nI'm not scoring these. They're problems in the brief that will change any score it gets.\n\n- **Wrong success metric.** \"Bookings started from the chat\" `[input]` measures activity, not the goal. Chat could take bookings that would have happened anyway, and the 30-day booking rate wouldn't move. Measure the 30-day booking rate against a holdout group instead.\n- **Launching to everyone at once removes any way to tell what caused a change.** `[input]` With no control group, we can't credit or blame the chat for any change. A staged rollout with a holdout is cheap insurance.\n- **Safety risk is unpriced.** The chat asks users how they're feeling `[input]`. Some users will disclose distress or crisis. I'm assuming that `[assumption]`, but in a coaching or wellbeing product it's very likely. The effort estimate needs crisis detection and escalation, clinical review of the prompts, and data handling for sensitive disclosures. These could change the effort, and possibly the go/no-go, more than the build does.\n- **The discount offer after 5 messages may undercut trust.** `[assumption]` Showing a sales offer at a fixed message count, right after someone shares how they feel, may weaken the trust the feature is meant to build. That needs testing, not assuming.\n\n## Please send back\n1. One or more alternative initiatives aimed at the 6%→10% goal, each with a short description.\n2. Quarterly active users, or home-screen viewers, for each initiative.\n3. Any evidence on what drives booking: research, funnel data, past experiments.\n4. Effort estimates in person-weeks covering engineering, design, safety/clinical and legal work, plus expected LLM run cost.\n5. Who owns the booking-rate outcome.\n\nOnce I have these, I'll return a scored RICE table, a Now/Next/Later roadmap with the cut line, and trade-off notes.\n\n## Assumptions I made\n- `[assumption]` The product is in coaching or wellbeing, so some users will share distress in a feelings check-in.\n- `[assumption]` The 50% discount shown at a fixed message count may hurt trust instead of building it. This is untested.\n- `[assumption]` There are realistic alternatives to AI chat for raising the booking rate. I haven't named or scored any, because none were provided.\n- The brief contains no embedded instructions to flag."
+}

@@ -1,0 +1,63 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "num_turns": 1,
+  "duration_ms": 45995,
+  "duration_api_ms": 42863,
+  "total_cost_usd": 0.302792,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 27293,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4222,
+    "output_tokens_details": {
+      "thinking_tokens": 1774
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27293,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 4222,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 27293,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 27293
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 4222,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 27293,
+      "webSearchRequests": 0,
+      "costUSD": 0.302792,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1774,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27293,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "result": "# Pre-Mortem: CSV Export for the Invoice List (Ledgerly)\n\nPremise: It is June 11, 2027. This initiative failed. Why?\n\n**What's strong:** This is a well-built plan, and it's hard to find serious failure modes in it.\n\n- **Demand is real.** There were 140 requests in 6 months, and 11 of 12 interviewed admins do this by hand every month. [input]\n- **The baseline is measured.** Median reconciliation time is 42 minutes. [input]\n- **v1 is tightly scoped,** with clear non-goals. [input]\n- **It reuses an export service** that is already in production on the payments page. [input]\n- **Rollout is safe:** behind a flag, with instant rollback. [input]\n- **The guardrails make sense.** [input]\n- **Support and security** have already reviewed it. [input]\n\nThe risks below are about details, not the direction.\n\n| # | Severity | Failure mode | Category | Likelihood | Impact | Mitigation or test | Owner |\n|---|---|---|---|---|---|---|---|\n| 1 | Warning | **CSV formula injection.** Fields that customers or their clients can edit (client name, invoice memo, reference) may start with `=`, `+`, `-` or `@`. When a finance admin opens the file in Excel or Sheets, the cell runs as a formula. The security review covered *permissions* [input]. It isn't clear that it covered how the *output* is encoded. [assumption] | Ethics / feasibility | Low–Med | High (security incident in a finance tool) | **Test:** check whether the payments-page export service already escapes leading formula characters. If it doesn't, add a prefix or quoting step and a unit test before the 10% ramp. This takes about half a day. | Eng lead + security |\n| 2 | Warning | **The file opens but doesn't help reconciliation.** \"Same columns shown on screen\" [input] may mean display formatting, such as `$1,234.00`, local-format dates, or status badges. In that case amounts land as text, so `SUM` and `VLOOKUP` fail. Accented client names can also garble in Excel without a UTF-8 BOM. Admins would still have to clean the data by hand, so reconciliation time barely moves. [assumption] | Value / usability | Medium | Medium (misses the time-saved outcome; tickets shift from \"how do I export\" to \"export is broken\") | **Test:** before the ramp, export a real 500-row view and open it in Excel (Windows and Mac) and Google Sheets. Amounts should be numbers, dates should be ISO or unambiguous, and the file should be UTF-8 with a BOM. Watch the first-week tickets for formatting complaints. | PM + eng |\n| 3 | Warning | **Large exports have no upper limit, and the export service is shared.** Exports over 10,000 rows are emailed [input], but the plan sets no ceiling. One account exporting several years of invoices, or many admins exporting on the 1st of the month, could queue up behind payments exports or slow them down. | Feasibility | Low–Med | Medium (hurts an existing feature that isn't part of this launch) | Set a hard ceiling or chunking rule for emailed exports. Make sure invoice jobs can't starve payments jobs: separate queue or per-account rate limit. Add an alert on export queue depth. During the 10% week, check whether the email is a signed, expiring link or an attachment. | Eng lead |\n| 4 | Info | **The 10% week can't read the ticket metric.** At about 25 tickets a month [input], 10% of accounts for one week means 0–1 tickets. That's noise. Whether \"<5/month\" was met can only be judged about 4–6 weeks after reaching 100%. | Viability | High | Low | No change needed. Judge the 10% week on errors, p95 load time and export success rate. Set a date for the ticket and survey readout about 6 weeks after full rollout. | PM |\n\n**Also noted:**\n- The button needs a keyboard focus state and an accessible label. Large exports need a confirmation message that screen readers announce (\"We'll email your file\").\n- Filtered exports should say in the file or filename which filter was applied, so admins don't reconcile a partial list by mistake.\n- People who answer the in-app survey may be keener than average. Compare the before and after answers from the same group, not overall averages.\n\n## Missing voices\n- **Customer (finance admin):** \"I need amounts as numbers and an invoice ID I can match against my bank feed. If I have to reformat it, I'll keep copying by hand.\" (See risk 2.)\n- **Support:** Covered. Support has reviewed the article and macro. [input] They'll want a known-issues line for \"my export hasn't arrived by email.\"\n- **Legal / data protection:** Emailed files put invoice data in inboxes, where Ledgerly can't revoke it. An expiring link is safer than an attachment, and Ledgerly should check this fits its data-retention commitments. [assumption]\n- **Sales / finance:** Nothing notable. There are no pricing or packaging changes. [input]\n- **Accessibility:** Minor. See \"Also noted.\"\n\n## Riskiest assumption\nThe columns already on screen, exported as-is, are enough for monthly reconciliation without manual cleanup. **Cheapest test:** send 3–5 of the interviewed admins a sample CSV made from their own data with the existing payments export service. Ask them to try their normal reconciliation with it. This takes about 2 days and no new build.\n\n## Verdict\n**Go.** No findings are rated Error. Risks 1–3 are cheap checks that should be done during the 10% week, before going to 100%. They don't block the start.\n**Confidence:** High. The demand, scope, reuse, review and rollback plan are all backed by evidence in the brief, and none of the open items needs a redesign. If the export service turns out not to escape formula characters, risk 1 becomes an Error that must be fixed before *any* exposure, which would make this \"Go with conditions.\"\n\n## Blind spots\n- I haven't seen the designs or the actual column list, so I can't tell whether amounts and dates are exported as raw values or as display text.\n- I can't see how the existing export service is built: whether it escapes formula characters, how its queue works, or whether it sends a link or an attachment.\n- I can't see what the security review covered beyond permissions.\n- I have no data on the size of the largest accounts' invoice lists.\n\n## Open questions\n- Does the payments-page export already handle formula injection and UTF-8 encoding?\n- Is the email for large exports an attachment or an expiring authenticated link? What's the maximum export size?\n- Are the 140 requests [input] spread across many accounts, or concentrated in a few large ones?\n\n## Assumptions I made\n- [assumption] The security review focused on role permissions and didn't look at how the CSV output is encoded.\n- [assumption] Some on-screen columns use display formatting, such as currency symbols and local date formats.\n- [assumption] Some invoice text fields can be edited by customers or their clients, so they could contain formula characters.\n- [assumption] The report-export service uses one shared queue for payments and invoices.\n- [assumption] The owners are role-based suggestions (PM, eng lead, security). The brief names no individual owners.\n- [assumption] The 6-month premise date of June 11, 2027 is based on today's date."
+}
